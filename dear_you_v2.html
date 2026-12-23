@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2ee"><title>Dear You — دفتر نامه‌ها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+:root{--bg:#f5f2ee;--surface:#fffdfa;--surface2:#f0ece6;--ink:#272522;--muted:#918b83;--line:#e8e2da;--accent:#9d7770;--accent2:#eadbd5;--green:#718477;--shadow:0 20px 60px #30271d0d;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b78f88;outline-offset:3px}
+.app{max-width:1220px;margin:auto;padding:25px 28px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 0 24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border-radius:15px;background:#fffdfa;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);font-size:23px;box-shadow:0 5px 18px #3a2a1b08}.brandname{font-size:16px;font-weight:700;letter-spacing:-.4px}.brandname small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:1.6px;text-transform:uppercase;margin-top:1px}.topright{display:flex;align-items:center;gap:9px}.datechip{font-size:11px;color:var(--muted);padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff80}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:13px;color:#716b63;font-size:16px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;padding-top:30px}.sidebar{position:sticky;top:20px;align-self:start}.profile{padding:21px;border-radius:20px;background:#eae2d9;margin-bottom:20px;position:relative;overflow:hidden}.profile:after{content:"♡";position:absolute;font-size:92px;color:#ffffff55;left:-4px;bottom:-37px;transform:rotate(-15deg)}.profile .tiny{font-size:10px;color:#897c70}.profile h2{font-size:18px;font-weight:600;margin:8px 0 5px}.profile p{font-size:11px;color:#81766b;line-height:2;margin:0}.navlabel{font-size:10px;color:#a49c92;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#777168;padding:12px 13px;border-radius:12px;text-align:right;font-size:12px;transition:.2s}.nav button:hover,.nav button.active{background:#fffdfa;color:var(--ink);box-shadow:0 5px 20px #30271d08}.nav .ico{width:20px;text-align:center;font-size:16px;color:var(--accent)}.nav .num{margin-right:auto;font-size:10px;color:#aaa197}.sidebottom{margin-top:30px;padding:15px;border-top:1px solid var(--line);font-size:10px;color:#a29b91;line-height:2.1}
+.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:3px 0 25px}.welcome .overline{font-size:10px;letter-spacing:1.8px;color:var(--accent)}.welcome h1{font-size:clamp(25px,3.2vw,37px);font-weight:500;letter-spacing:-1.1px;margin:8px 0 5px}.welcome p{font-size:12px;color:var(--muted);margin:0}.primary{border:0;border-radius:13px;background:var(--ink);color:#fff;padding:13px 19px;font-size:12px;box-shadow:0 8px 20px #27252218;transition:.2s}.primary:hover{background:#4b403c;transform:translateY(-1px)}.primary .plus{font-size:17px;vertical-align:-2px;margin-left:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:27px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px 18px;display:flex;align-items:center;gap:13px}.stat-icon{width:39px;height:39px;border-radius:13px;background:#f1e9e4;color:var(--accent);display:grid;place-items:center;font-size:17px}.stat strong{font-family:"DM Sans",Vazirmatn,sans-serif;font-size:21px;font-weight:600;display:block;line-height:1.3}.stat span{font-size:10px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sectionhead h3{font-size:15px;font-weight:600;margin:0}.sectionhead small{font-size:10px;color:var(--muted)}.tools{display:flex;gap:8px;align-items:center;margin-bottom:15px}.searchwrap{position:relative;flex:1}.searchwrap span{position:absolute;right:13px;top:9px;color:#aaa;font-size:15px}.search{width:100%;height:39px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 38px 0 12px;font-size:11px;outline:none}.filter{height:39px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px;color:#777;font-size:11px;outline:none}
+.letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.letter{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:190px;display:flex;flex-direction:column;transition:.22s;overflow:hidden}.letter:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d8cbc1}.letter:before{content:"";position:absolute;top:0;right:0;width:3px;height:100%;background:var(--card-accent,var(--accent2));opacity:.9}.lettermeta{display:flex;justify-content:space-between;align-items:center;color:#aaa197;font-size:10px}.tag{border-radius:30px;background:#f2ece7;color:#92756c;padding:5px 9px;font-size:9px}.heart{border:0;background:transparent;color:#c4b8af;font-size:18px;padding:0 2px}.heart.on{color:#b57978}.letter h4{font-size:15px;font-weight:600;margin:18px 0 7px}.excerpt{font-size:11px;line-height:2.1;color:#837d75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}.letterfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:17px}.openletter{border:0;background:transparent;color:var(--accent);font-size:10px;padding:4px 0}.letterfoot small{font-size:9px;color:#b5aea5}
+.empty{grid-column:1/-1;text-align:center;padding:65px 20px;border:1px dashed #dcd4cb;border-radius:18px;background:#ffffff55}.empty .emptyicon{font-size:31px;color:#b28d84}.empty h4{font-size:14px;font-weight:500;margin:12px 0 4px}.empty p{font-size:11px;color:var(--muted);margin:0 0 17px}
+.footer{text-align:center;color:#b4ada4;font-size:9px;margin-top:50px;letter-spacing:.3px}
+.overlay{position:fixed;inset:0;background:#211e1bd1;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.overlay.show{display:flex}.modal{width:min(690px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:23px;padding:26px;box-shadow:0 30px 100px #0003;animation:rise .24s ease}@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.modalhead h3{font-size:16px;font-weight:600;margin:0}.close{border:0;width:34px;height:34px;border-radius:11px;background:var(--surface2);color:#756e66;font-size:19px}.fieldlabel{display:block;font-size:10px;color:#8f877e;margin:0 0 7px}.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;font-size:12px;color:var(--ink);outline:none;margin-bottom:15px}.field:focus{border-color:#b9958c}.field::placeholder{color:#b7b0a7}textarea.field{min-height:250px;resize:vertical;line-height:2.25}.editorrow{display:grid;grid-template-columns:1fr 1fr;gap:13px}.modalfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:3px}.btnlight{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;font-size:11px;color:#756e66}.btndanger{color:#a86663;border-color:#ead6d3}.readerpaper{padding:25px 30px 30px;background:#fff;border:1px solid var(--line);border-radius:15px;position:relative}.readerpaper:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#e8d8d1;border-radius:0 15px 15px 0}.readtag{font-size:10px;color:var(--accent)}.readtitle{font-size:25px;font-weight:500;margin:12px 0 7px}.readdate{font-size:10px;color:#aaa197;margin-bottom:25px}.readbody{font-size:13px;line-height:2.7;white-space:pre-wrap;color:#655f58;min-height:100px}.readerfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#292522;color:#fff;padding:11px 17px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:0 10px 30px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.lockbox{width:min(370px,100%);background:var(--surface);border:1px solid var(--line);border-radius:23px;padding:32px;text-align:center;box-shadow:var(--shadow)}.lockbox .brandmark{margin:auto}.lockbox h2{font-size:19px;font-weight:500;margin:17px 0 5px}.lockbox p{font-size:11px;color:var(--muted);line-height:2}.lockbox input{text-align:center;letter-spacing:5px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;align-items:center;gap:15px}.profile{display:none}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:5px;flex:1}.nav button{white-space:nowrap;padding:10px 12px}.nav .num{display:none}.layout{gap:20px;padding-top:18px}}
+@media(max-width:600px){.app{padding:15px 14px 40px}.topbar{padding-bottom:17px}.datechip{display:none}.welcome{align-items:flex-start;flex-direction:column;gap:15px}.welcome .primary{width:100%}.stats{gap:7px}.stat{padding:12px 9px;gap:8px;flex-direction:column;align-items:flex-start}.stat-icon{width:32px;height:32px}.stat strong{font-size:18px}.stat span{font-size:9px}.letters{grid-template-columns:1fr}.letter{min-height:170px}.tools{flex-wrap:wrap}.searchwrap{flex-basis:100%}.filter{flex:1}.editorrow{grid-template-columns:1fr;gap:0}.modal{padding:19px}.readerpaper{padding:21px 20px}.readtitle{font-size:21px}}
+
+/* Dear You feature pack */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.feature-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px}
+.feature-card h4{font-size:13px;margin:0 0 7px}.feature-card p{font-size:10px;color:var(--muted);line-height:2;margin:0}
+.feature-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 13px}
+.feature-head h3{font-size:15px;margin:0;font-weight:600}
+.capsule{background:linear-gradient(135deg,#eee4dc,#f8f3ed);border:1px solid #e6d9cf;border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.capsule:after{content:"⌛";position:absolute;left:15px;bottom:-22px;font-size:80px;color:#fff8}
+.capsule .pill{font-size:9px;color:#8f7168;background:#fff9;padding:5px 9px;border-radius:30px}
+.capsule h4{font-size:16px;margin:13px 0 5px}.capsule p{font-size:11px;color:#82766c;line-height:2;max-width:85%}
+.event-row{display:flex;align-items:center;gap:12px;padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+.event-date{width:48px;height:50px;border-radius:12px;background:#f0e8e2;display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:600;flex-shrink:0}
+.event-date small{font-size:8px;font-weight:400}.event-info{flex:1;min-width:0}.event-info b{font-size:12px;display:block}.event-info small{font-size:10px;color:var(--muted)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.photo-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden}
+.photo-card img{width:100%;height:145px;object-fit:cover;display:block;background:var(--surface2)}
+.photo-card div{padding:9px}.photo-card b{font-size:10px;display:block}.photo-card small{font-size:9px;color:var(--muted)}
+.envelope-stage{padding:25px 10px 12px;text-align:center;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.envelope{width:min(310px,90%);height:190px;position:relative;margin:10px auto 23px;cursor:pointer;perspective:900px}
+.env-back{position:absolute;inset:0;background:#e8d8cf;border-radius:9px;box-shadow:0 15px 35px #4c35251c}
+.env-paper{position:absolute;left:9%;width:82%;height:145px;bottom:15px;background:#fffdfa;border:1px solid #eee6de;transition:transform .8s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;color:#9b7770;font-size:13px}
+.env-front{position:absolute;inset:0;background:#ddc8bd;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);border-radius:0 0 9px 9px}
+.env-flap{position:absolute;inset:0;background:#eadbd2;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .65s;z-index:3}
+.env-seal{position:absolute;z-index:4;left:calc(50% - 17px);top:calc(57% - 17px);width:34px;height:34px;border-radius:50%;background:#a77d76;color:white;display:grid;place-items:center;transition:opacity .3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}.envelope.open .env-paper{transform:translateY(-105px);transition-delay:.35s}.envelope.open .env-seal{opacity:0}
+@media(max-width:600px){.feature-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:125px}}
+
+
+/* Mobile-first fit and viewport corrections */
+html {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  margin: 0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+@media (max-width: 600px) {
+  .app {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: max(12px, env(safe-area-inset-top)) 12px
+             max(28px, env(safe-area-inset-bottom));
+    margin: 0;
+  }
+  .topbar, .layout, .main { width: 100%; min-width: 0; }
+  .topbar { gap: 8px; }
+  .brand { min-width: 0; }
+  .brandname { font-size: 14px; }
+  .topright { flex-shrink: 0; }
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 14px;
+  }
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .nav {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 3px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav button { flex: 0 0 auto; }
+  .welcome { width: 100%; min-width: 0; }
+  .welcome h1 { overflow-wrap: anywhere; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stat { min-width: 0; }
+  .stat strong, .stat span { overflow-wrap: anywhere; }
+  .letters, .feature-grid, .gallery-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tools { width: 100%; min-width: 0; }
+  .searchwrap, .search, .filter { min-width: 0; }
+  .overlay {
+    padding: max(10px, env(safe-area-inset-top)) 10px
+             max(10px, env(safe-area-inset-bottom));
+    align-items: center;
+  }
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 17px;
+    border-radius: 18px;
+  }
+  .field { min-width: 0; }
+  textarea.field { min-height: 180px; }
+  .readerpaper { min-width: 0; overflow-wrap: anywhere; }
+  .readbody { overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .app { padding-left: 9px; padding-right: 9px; }
+  .brandmark { width: 38px; height: 38px; }
+  .brandname { font-size: 13px; }
+  .stats { gap: 5px; }
+  .stat { padding: 9px 7px; }
+  .stat strong { font-size: 16px; }
+  .nav button { padding: 9px 10px; font-size: 11px; }
+}
+
+
+/* ظاهر تازه: کاغذ نامه و پست هوایی */
+:root{--bg:#f3eef0;--surface:#fffcfc;--surface2:#f1e8ea;--ink:#33222b;--muted:#8a757e;--line:#eadde0;--accent:#a3415c;--accent2:#e9c3cc}
+body{background:radial-gradient(circle at 100% 0,#f6dfe3 0,transparent 38%),radial-gradient(circle at 0 100%,#dfe4ee 0,transparent 40%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:15;background:repeating-linear-gradient(135deg,#a3415c 0 14px,#fffcfc 14px 22px,#4d628f 22px 36px,#fffcfc 36px 44px)}
+.primary{background:#8f3450}.primary:hover{background:#73273f}
+.profile{background:linear-gradient(150deg,#f1d5da,#e9dfe6)}
+.letter{border-radius:8px 22px 8px 22px}
+.letter h4{font-size:17px}
+.readerpaper{background:repeating-linear-gradient(#fffcfc 0 34px,#efe1e4 34px 35px)}
+.readbody{line-height:35px}
+.jar-wrap{text-align:center;padding:8px}
+.jar{width:190px;margin:0 auto 16px;position:relative;padding-top:18px}
+.jar::before{content:"";position:absolute;top:0;left:45px;right:45px;height:22px;border-radius:7px;background:#8f3450}
+.jar .glass{width:100%;height:210px;border:3px solid #d9c3cb;border-radius:36px 36px 48px 48px;background:linear-gradient(110deg,#fff9,#f6e1e6);display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:2px;padding:14px;color:#a3415c;font-size:24px;overflow:hidden}
+.jar .glass.shake{animation:shake .55s}
+@keyframes shake{25%{transform:rotate(-7deg)}55%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.note{max-width:420px;margin:0 auto 16px;padding:20px;background:#fff6d9;border-radius:6px;transform:rotate(-1deg);line-height:2.3;font-size:14px;box-shadow:0 10px 25px #3a1f2a1a;white-space:pre-wrap}
+.jar-add{display:flex;gap:8px;max-width:420px;margin:0 auto 14px}.jar-add .field{margin:0}.jar-add .primary{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.jar .glass.shake{animation:none}}
+.jar .glass{display:block;position:relative;padding:0}.jar .jh{position:absolute;line-height:1;pointer-events:none}.note{color:#33222b}.note small{color:#7a6670!important}
+.jar{width:min(280px,100%)}
+.jar .glass{display:grid;grid-template-columns:1fr 1fr;align-content:end;gap:10px 6px;height:auto;min-height:230px;padding:22px 14px}
+.jar .jh{position:static;display:flex;align-items:center;justify-content:center;gap:5px;pointer-events:none}
+.jar .jh:nth-child(even){transform:translateY(-6px)}
+.jar .jh i{font-style:normal;font-size:24px}.jar .jh small{font-size:11px;color:#6d5a62}
+.jar .glass{cursor:pointer}.jar,.jar *{-webkit-tap-highlight-color:transparent;user-select:none}
+.jar .jh{pointer-events:auto;cursor:pointer;background:transparent;border:2px solid transparent;border-radius:14px;padding:6px 4px;min-height:44px;transition:background .2s,border-color .2s}
+.jar .jh.picked{background:#fff;border-color:#a3415c;box-shadow:0 5px 14px #3a1f2a2e}
+.jar .jh.picked i{display:inline-block;animation:beat .6s 2}
+@keyframes beat{50%{transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.jar .jh.picked i{animation:none}}
+.jar .glass{grid-template-columns:repeat(3,1fr);gap:7px 3px;padding:18px 8px}.jar .jh{gap:2px;padding:1px 2px;min-height:30px;border-width:1px;border-radius:9px;justify-self:center}.jar .jh i{font-size:17px}.jar .jh small{font-size:10px}.jar .jh.picked{box-shadow:0 2px 6px #3a1f2a2e}
+.jar .glass{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;align-items:center;gap:2px}.jar .jh:nth-child(even){transform:none}
+.event-date{width:64px;height:auto;min-height:54px;text-align:center}
+.letter .lettermeta{padding-left:36px;min-height:28px}.letter .heart{top:18px!important;left:14px!important;width:28px;height:28px;line-height:1}
+/* شیشه: درِ چوب‌پنبه‌ای، گردن، روبان و برق شیشه */
+.jar{padding-top:52px;filter:drop-shadow(0 16px 18px #6d324522)}
+.jar::before{top:0;left:30%;right:30%;height:34px;border-radius:10px 10px 5px 5px;background:radial-gradient(#8a5a35 1px,transparent 1.5px) 0 0/9px 8px,linear-gradient(90deg,#b98556,#ddb080 45%,#a87548)}
+.jar::after{content:"🎀";position:absolute;top:20px;left:0;right:0;margin:auto;font-size:40px;line-height:1;z-index:3;pointer-events:none}
+.jar .glass{border:3px solid #fff;outline:2px solid #c9b4c4;border-radius:26px 26px 64px 64px;background:linear-gradient(90deg,transparent 7%,#ffffffd0 9% 13%,transparent 16% 86%,#ffffff90 88% 90%,transparent 92%),radial-gradient(ellipse at 50% 105%,#f7b8c955,transparent 65%),linear-gradient(160deg,#eef6ffcc,#fff6f9cc 45%,#f8dfe8cc);box-shadow:inset 0 0 22px #b9d3ea66,inset 0 -14px 24px #c98fa633;padding:30px 12px 30px;overflow:visible}
+.jar .glass::before{content:"";position:absolute;top:-19px;left:22%;right:22%;height:16px;border:3px solid #fff;outline:2px solid #c9b4c4;border-radius:8px;background:linear-gradient(90deg,#dcebf8,#fff,#f3dce5)}
+
+/* پس‌زمینه عکس‌ها در همه‌ی صفحه‌ها */
+.bg-slides{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
+.bg-slides .slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;animation:bgFade 40s linear infinite;will-change:opacity}
+.bg-slides .slide:nth-child(1){background-image:url("backgrounds/1.jpg");animation-delay:0s}
+.bg-slides .slide:nth-child(2){background-image:url("backgrounds/2.jpg");animation-delay:8s}
+.bg-slides .slide:nth-child(3){background-image:url("backgrounds/3.jpg");animation-delay:16s}
+.bg-slides .slide:nth-child(4){background-image:url("backgrounds/4.jpg");animation-delay:24s}
+.bg-slides .slide:nth-child(5){background-image:url("backgrounds/5.jpg");animation-delay:32s}
+@keyframes bgFade{0%{opacity:0}4%{opacity:1}16%{opacity:1}20%{opacity:0}100%{opacity:0}}
+.bg-scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#f3eef0b3,#f3eef0b3),radial-gradient(circle at 100% 0,#f6dfe394 0,transparent 42%),radial-gradient(circle at 0 100%,#dfe4ee94 0,transparent 42%)}
+@media(prefers-reduced-motion:reduce){.bg-slides .slide{animation:none;opacity:1;transition:none}}
+/* کارت‌ها و پنجره‌های نیمه‌شفاف تا عکس‌ها از پشتشان دیده شوند */
+:root{--surface:rgba(255,252,252,.86);--surface2:rgba(241,232,234,.88);--line:rgba(234,221,224,.9)}
+body{background:transparent!important}
+.stat,.letter,.feature-card,.event-row,.photo-card,.modal,.lockbox,.btnlight{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal,.lockbox{background:rgba(255,252,252,.9)}
+.overlay{background:rgba(33,30,27,.5)}
+.field,.btnlight{background:rgba(255,255,255,.88)}
+.readerpaper{background:repeating-linear-gradient(rgba(255,252,252,.86) 0 34px,rgba(239,225,228,.82) 34px 35px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.profile{background:linear-gradient(150deg,rgba(241,213,218,.88),rgba(233,223,230,.82));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brandmark{background:rgba(255,252,252,.88)}
+.datechip{background:rgba(255,252,252,.72)}
+.nav button{background:rgba(255,252,252,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.nav button.active,.nav button:hover{background:rgba(255,252,252,.9)}
+.sidebottom{border-top-color:rgba(234,221,224,.7)}
+.tag{background:rgba(242,236,232,.85)}
+.empty{background:rgba(255,252,252,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lock{background:rgba(243,238,240,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.note{background:rgba(255,246,217,.94)}
+</style>
+</head>
+<body>
+<div class="bg-slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+<div class="bg-scrim" aria-hidden="true"></div>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">♡</div><div class="brandname">Dear You<small>PERSONAL LOVE JOURNAL</small></div></div>
+ <div class="topright"><span class="datechip" id="today"></span><button class="iconbtn" id="backup" title="پشتیبان‌گیری">⇧</button><button class="iconbtn" id="settings" title="تنظیمات و قفل">⚙</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="profile"><div class="tiny">یک گوشه امن برای احساساتت</div><h2 id="partnerName">برای عزیزِ دلم</h2><p>هر کلمه، تکه‌ای از حرف‌های قلب توست.</p></div>
+ <div style="width:100%">
+ <div class="navlabel">کتابخانه من</div>
+ <nav class="nav">
+  <button class="active" data-filter="all"><span class="ico">▤</span>همه نامه‌ها <span class="num" id="navAll">۰</span></button>
+  <button data-filter="favorite"><span class="ico">♡</span>علاقه‌مندی‌ها</button>
+  <button data-filter="recent"><span class="ico">◷</span>تازه‌ترین‌ها</button>
+  <button id="capsuleNav"><span class="ico">⌛</span>تایم‌کپسول</button>
+  <button id="eventsNav"><span class="ico">▦</span>مناسبت‌ها</button>
+  <button id="galleryNav"><span class="ico">▧</span>گالری خاطرات</button>
+  <button id="jarNav"><span class="ico">♥</span>شیشه‌ی دلیل‌ها</button>
+ </nav>
+ </div>
+ <div class="sidebottom">این دفتر فقط برای توست.<br>حرف‌هایی که از دل می‌آیند، همین‌جا می‌مانند. ♡</div>
+</aside>
+<main class="main">
+ <section class="welcome"><div><div class="overline">YOUR PRIVATE SPACE · 01</div><h1>سلام، نویسنده‌ی عاشق.</h1><p>برای هر احساسی، یک نامه؛ برای هر نامه، یک خاطره.</p></div><button class="primary" id="create"><span class="plus">＋</span> نوشتن نامه جدید</button></section>
+ <section class="stats">
+  <div class="stat"><div class="stat-icon">▤</div><div><strong id="total">۰</strong><span>مجموع نامه‌ها</span></div></div>
+  <div class="stat"><div class="stat-icon">♡</div><div><strong id="favorites">۰</strong><span>نامه‌های محبوب</span></div></div>
+  <div class="stat"><div class="stat-icon">✎</div><div><strong id="words">۰</strong><span>کلمه از دل</span></div></div>
+ </section>
+ <div class="sectionhead"><h3 id="listTitle">همه‌ی نامه‌ها</h3><small id="listHint">آرشیو شخصی تو</small></div>
+ <div class="tools"><div class="searchwrap"><span>⌕</span><input id="search" class="search" placeholder="عنوان یا بخشی از نامه را جست‌وجو کن..."></div><select id="sort" class="filter"><option value="new">جدیدترین اول</option><option value="old">قدیمی‌ترین اول</option><option value="az">عنوان، الفبا</option></select></div>
+ <section class="letters" id="letters"></section>
+ <section id="featurePanel" style="display:none;margin-top:24px"></section>
+ <div class="footer">MADE WITH LOVE · YOUR WORDS, YOUR LITTLE UNIVERSE</div>
+</main>
+</div>
+</div>
+
+<div class="overlay" id="editor"><div class="modal">
+ <div class="modalhead"><h3 id="editorTitle">نامه‌ای تازه بنویس</h3><button class="close" data-close="editor">×</button></div>
+ <div class="editorrow"><div><label class="fieldlabel" for="letterTitle">عنوان نامه</label><input id="letterTitle" class="field" maxlength="80" placeholder="مثلاً: برای روزهایی که دلتنگت می‌شوم"></div><div><label class="fieldlabel" for="category">حال‌وهوای نامه</label><select id="category" class="field"><option>عاشقانه</option><option>دلتنگی</option><option>قدردانی</option><option>خاطره</option><option>مناسبت خاص</option><option>حرف‌های نگفته</option></select></div></div>
+ <label class="fieldlabel" for="letterBody">حرف دلت</label><textarea id="letterBody" class="field" placeholder="لازم نیست کلماتت بی‌نقص باشند؛ فقط واقعی باشند..."></textarea>
+ <div class="modalfoot"><span style="font-size:10px;color:#aaa197" id="saveInfo">ذخیره‌شده فقط در همین دستگاه</span><div style="display:flex;gap:8px"><button class="btnlight" data-close="editor">انصراف</button><button class="primary" id="saveLetter">ذخیره نامه</button></div></div>
+</div></div>
+<div class="overlay" id="reader"><div class="modal">
+ <div class="modalhead"><span class="readtag" id="readCategory">یک نامه از قلب تو</span><button class="close" data-close="reader">×</button></div>
+ <article class="readerpaper"><div class="readtag">A LETTER FOR YOU</div><h2 class="readtitle" id="readTitle"></h2><div class="readdate" id="readDate"></div><div class="readbody" id="readBody"></div><div class="readerfoot"><span style="font-size:17px;color:#b58d83">♡</span><span style="font-size:10px;color:#aaa197">با عشق، همیشه</span></div></article>
+ <div class="modalfoot" style="margin-top:17px"><button class="btnlight btndanger" id="deleteLetter">حذف نامه</button><div style="display:flex;gap:8px"><button class="btnlight" id="editLetter">ویرایش</button><button class="primary" data-close="reader">بستن نامه</button></div></div>
+</div></div>
+<div class="overlay" id="settingsModal"><div class="modal" style="max-width:460px">
+ <div class="modalhead"><h3>تنظیمات دفتر</h3><button class="close" data-close="settingsModal">×</button></div>
+ <label class="fieldlabel" for="nameSetting">نامی که در دفتر نمایش داده می‌شود</label><input class="field" id="nameSetting" maxlength="35" placeholder="مثلاً: برای یسنا">
+ <label class="fieldlabel" for="pinSetting">رمز خصوصی دفتر (اختیاری، ۴ تا ۱۲ رقم)</label><input class="field" id="pinSetting" class="field" type="password" inputmode="numeric" maxlength="12" placeholder="برای فعال‌کردن قفل، رمز بگذار">
+ <div class="modalfoot"><button class="btnlight btndanger" id="removePin">برداشتن رمز</button><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div>
+ <p style="font-size:10px;color:#aaa197;line-height:2;margin:17px 0 0">توجه: این قفل برای استفاده شخصی و جلوگیری از بازشدن اتفاقی است؛ رمزنگاری حرفه‌ای یا محافظت در برابر دسترسی فنی به فایل‌های مرورگر نیست.</p>
+</div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="brandmark">♡</div><h2>دفتر خصوصی تو</h2><p>برای ورود، رمز عبورت را وارد کن.</p><input id="unlockPin" class="field" type="password" inputmode="numeric" placeholder="••••"><button class="primary" id="unlock" style="width:100%">باز کردن دفتر</button><p id="lockError" style="color:#a86663"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="capsuleModal"><div class="modal">
+ <div class="modalhead"><h3>ساخت تایم‌کپسول عاشقانه</h3><button class="close" data-close="capsuleModal">×</button></div>
+ <label class="fieldlabel">عنوان نامه</label><input id="capTitle" class="field" maxlength="80" placeholder="مثلاً: برای روز سالگردمان">
+ <label class="fieldlabel">متن نامه</label><textarea id="capBody" class="field" placeholder="حرفی برای آینده بنویس..."></textarea>
+ <label class="fieldlabel">تاریخ باز شدن نامه</label><input id="capDate" type="date" class="field">
+ <div class="modalfoot"><span style="font-size:10px;color:#aaa197">تا آن روز، نامه در این صفحه قفل می‌ماند.</span><button class="primary" id="saveCapsule">مهر و موم نامه</button></div>
+</div></div>
+<div class="overlay" id="eventModal"><div class="modal" style="max-width:500px">
+ <div class="modalhead"><h3>ثبت مناسبت جدید</h3><button class="close" data-close="eventModal">×</button></div>
+ <label class="fieldlabel">عنوان مناسبت</label><input id="eventTitle" class="field" maxlength="70" placeholder="مثلاً: روز آشنایی">
+ <label class="fieldlabel">تاریخ</label><input id="eventDate" type="hidden"><div style="display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px"><select id="jDay" class="field" aria-label="روز"></select><select id="jMonth" class="field" aria-label="ماه"></select><select id="jYear" class="field" aria-label="سال"></select></div>
+ <label class="fieldlabel">یادداشت (اختیاری)</label><input id="eventNote" class="field" maxlength="120" placeholder="یک یادآوری کوچک...">
+ <div class="modalfoot"><span></span><button class="primary" id="saveEvent">ثبت مناسبت</button></div>
+</div></div>
+<div class="overlay" id="photoModal"><div class="modal" style="max-width:500px">
+ <div class="modalhead"><h3>ثبت یک خاطره تصویری</h3><button class="close" data-close="photoModal">×</button></div>
+ <label class="fieldlabel">انتخاب عکس</label><input id="photoFile" class="field" type="file" accept="image/*">
+ <label class="fieldlabel">عنوان خاطره</label><input id="photoTitle" class="field" maxlength="60" placeholder="مثلاً: آن روز قشنگ">
+ <label class="fieldlabel">توضیح کوتاه</label><input id="photoNote" class="field" maxlength="140" placeholder="این عکس یادآور چیست؟">
+ <div class="modalfoot"><span style="font-size:10px;color:#aaa197">عکس‌ها در همین مرورگر ذخیره می‌شوند.</span><button class="primary" id="savePhoto">افزودن به گالری</button></div>
+</div></div>
+<script>
+// تأیید حذف داخل صفحه: لمس اول هشدار می‌دهد، لمس دوم حذف می‌کند
+function sure(b){if(b.dataset.armed)return delete b.dataset.armed,b.innerHTML=b.dataset.old,true;const old=b.innerHTML;b.dataset.old=old;b.dataset.armed='1';b.textContent='دوباره بزن تا حذف شود';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.innerHTML=old}},4000);return false}
+const DB='dearyou_letters_v2',CFG='dearyou_settings_v2';let data=JSON.parse(localStorage.getItem(DB)||'[]'),cfg=JSON.parse(localStorage.getItem(CFG)||'{}'),filter='all',editing=null,reading=null;
+const $=id=>document.getElementById(id),fmt=d=>new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric'}).format(new Date(d)),num=n=>new Intl.NumberFormat('fa-IR').format(n);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){localStorage.setItem(DB,JSON.stringify(data))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function show(id){$(id).classList.add('show')}function hide(id){$(id).classList.remove('show')}
+function updateHeader(){$('today').textContent=fmt(Date.now());$('partnerName').textContent=cfg.name||'برای عزیزِ دلم'}
+function render(){
+ let q=$('search').value.trim().toLowerCase(),list=[...data];
+ if(filter==='favorite')list=list.filter(x=>x.favorite);
+ if(filter==='recent')list=list.sort((a,b)=>b.updated-a).slice(0,6);
+ if(q)list=list.filter(x=>(x.title+' '+x.body+' '+x.category).toLowerCase().includes(q));
+ let sort=$('sort').value;if(sort==='new')list.sort((a,b)=>b.updated-a);if(sort==='old')list.sort((a,b)=>a.updated-b);if(sort==='az')list.sort((a,b)=>(a.title||'').localeCompare(b.title||'','fa'));
+ $('total').textContent=num(data.length);$('favorites').textContent=num(data.filter(x=>x.favorite).length);$('words').textContent=num(data.reduce((n,x)=>n,(data.reduce((n,x)=>n+x.body.trim().split(/\s+/).filter(Boolean).length,0))));
+ $('navAll').textContent=num(data.length);$('listTitle').textContent=filter==='favorite'?'نامه‌های محبوب':filter==='recent'?'تازه‌ترین نامه‌ها':'همه‌ی نامه‌ها';
+ $('letters').innerHTML=list.length?list.map(x=>`<article class="letter"><div class="lettermeta"><span>${fmt(x.updated)}</span><span class="tag">${esc(x.category||'عاشقانه')}</span></div><button class="heart ${x.favorite?'on':''}" data-heart="${x.id}" title="علاقه‌مندی" style="position:absolute;left:18px;top:14px">${x.favorite?'♥':'♡'}</button><h4>${esc(x.title||'نامه‌ای بدون عنوان')}</h4><div class="excerpt">${esc(x.body)}</div><div class="letterfoot"><button class="openletter" data-open="${x.id}">خواندن نامه ←</button><small>${num(x.body.trim().split(/\s+/).filter(Boolean).length)} کلمه</small></div></article>`).join(''):`<div class="empty"><div class="emptyicon">♡</div><h4>${q?'چیزی پیدا نشد':'هنوز نامه‌ای اینجا نیست'}</h4><p>${q?'عبارت دیگری را امتحان کن.':'اولین نامه‌ات را بنویس؛ اینجا جای حرف‌های خاص توست.'}</p>${!q?'<button class="primary" id="emptyCreate">＋ نوشتن اولین نامه</button>':''}</div>`;
+ const ec=$('emptyCreate');if(ec)ec.onclick=()=>openEditor();
+}
+function openEditor(x){editing=x?.id??null;$('editorTitle').textContent=x?'ویرایش نامه':'نامه‌ای تازه بنویس';$('letterTitle').value=x?.title||'';$('letterBody').value=x?.body||'';$('category').value=x?.category||'عاشقانه';show('editor');setTimeout(()=>$('letterTitle').focus(),80)}
+function openReader(x){reading=x;$('readTitle').textContent=x.title||'نامه‌ای بدون عنوان';$('readBody').textContent=x.body;$('readDate').textContent=fmt(x.created)+' · '+num(x.body.trim().split(/\s+/).filter(Boolean).length)+' کلمه';$('readCategory').textContent=x.category||'عاشقانه';show('reader')}
+$('create').onclick=()=>openEditor();$('saveLetter').onclick=()=>{let body=$('letterBody').value.trim();if(!body){toast('اول چند کلمه از دلت بنویس.');$('letterBody').focus();return}let now=Date.now();if(editing!==null){let x=data.find(a=>a.id===editing);if(x)Object.assign(x,{title:$('letterTitle').value.trim(),body,category:$('category').value,updated:now})}else data.push({id:now+Math.random(),title:$('letterTitle').value.trim(),body,category:$('category').value,created:now,updated:now,favorite:false});persist();hide('editor');render();toast('نامه‌ات با موفقیت ذخیره شد ♡')};
+$('letters').addEventListener('click',e=>{let h=e.target.closest('[data-heart]');if(h){let x=data.find(a=>a.id==h.dataset.heart);x.favorite=!x.favorite;persist();render();return}let o=e.target.closest('[data-open]');if(o){let x=data.find(a=>a.id==o.dataset.open);if(x)openReader(x)}});
+$('editLetter').onclick=()=>{let x=reading;hide('reader');openEditor(x)};
+$('deleteLetter').onclick=()=>{if(!reading||!sure($('deleteLetter')))return;data=data.filter(x=>x.id!==reading.id);persist();hide('reader');render();toast('نامه حذف شد.')};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('search').oninput=render;$('sort').onchange=render;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide(o.id)}));
+$('settings').onclick=()=>{$('nameSetting').value=cfg.name||'';$('pinSetting').value='';show('settingsModal')};
+$('saveSettings').onclick=()=>{let p=$('pinSetting').value;if(p&&!/^\d{4,12}$/.test(p)){toast('رمز باید ۴ تا ۱۲ رقم باشد.');return}cfg.name=$('nameSetting').value.trim();if(p)cfg.pin=p;localStorage.setItem(CFG,JSON.stringify(cfg));updateHeader();hide('settingsModal');toast('تنظیمات ذخیره شد.')};
+$('removePin').onclick=()=>{delete cfg.pin;localStorage.setItem(CFG,JSON.stringify(cfg));$('pinSetting').value='';toast('قفل برداشته شد.')};
+$('settings').title='تنظیمات';$('backup').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Dear You',version:2,settings:{name:cfg.name},letters:data},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='dear-you-backup.json';a.click();URL.revokeObjectURL(u);toast('فایل پشتیبان آماده شد.')};
+$('unlock').onclick=()=>{if($('unlockPin').value===cfg.pin){$('lock').style.display='none';sessionStorage.setItem('dearyou_unlocked','1')}else $('lockError').textContent='رمز درست نیست.'};
+if(cfg.pin&&sessionStorage.getItem('dearyou_unlocked')!=='1')$('lock').style.display='flex';
+updateHeader();render();
+
+// Feature pack: time capsules, anniversary calendar and memory gallery.
+const CAPS='dearyou_capsules_v1',EVTS='dearyou_events_v1',PHOTOS='dearyou_photos_v1';
+let capsules=JSON.parse(localStorage.getItem(CAPS)||'[]'),events=JSON.parse(localStorage.getItem(EVTS)||'[]'),photos=JSON.parse(localStorage.getItem(PHOTOS)||'[]');
+let activeFeature=''; const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function featureNav(id){activeFeature=id;document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));let panel=$('featurePanel');panel.style.display='block';$('letters').style.display='none';$('search').parentElement.style.display='none';$('sort').style.display='none';$('listTitle').parentElement.style.display='none';panel.innerHTML='';}
+function backToLetters(){activeFeature='';$('featurePanel').style.display='none';$('letters').style.display='grid';$('search').parentElement.style.display='';$('sort').style.display='';$('listTitle').parentElement.style.display='';render();}
+function openFeatureNav(id){featureNav(id);document.querySelectorAll('.nav button').forEach(b=>{if(b.id===id+'Nav')b.classList.add('active')});}
+function renderCapsules(){
+ openFeatureNav('capsule');let now=Date.now();
+ let cards=capsules.sort((a,b)=>a.unlock-b.unlock).map(c=>{let ready=now>=new Date(c.unlock+'T00:00:00').getTime();return `<div class="feature-card"><span class="pill">${ready?'نامه آماده باز شدن':'مهر و موم شده'}</span><h4>${esc(c.title||'نامه‌ای برای آینده')}</h4><p>${ready?'روزش رسیده؛ پاکت را باز کن.':'این نامه در تاریخ '+esc(fmt(c.unlock))+' باز می‌شود. تا آن روز، راز کوچکت محفوظ می‌ماند.'}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><small style="font-size:9px;color:#aaa">${fmt(c.created)}</small>${ready?`<button class="btnlight" data-unseal="${c.id}">باز کردن نامه</button>`:`<button class="btnlight btndanger" data-delcap="${c.id}">حذف</button>`}</div></div>`}).join('');
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>تایم‌کپسول عاشقانه</h3><small style="color:var(--muted);font-size:10px">کلمه‌هایی برای آینده</small></div><button class="primary" id="addCapsule">＋ نامه زمان‌دار</button></div><div class="feature-grid">${cards||'<div class="empty" style="grid-column:1/-1"><div class="emptyicon">⌛</div><h4>هنوز نامه‌ای برای آینده نداری</h4><p>یک نامه بنویس و زمان باز شدنش را انتخاب کن.</p></div>'}</div>`;
+ $('addCapsule').onclick=()=>{ $('capTitle').value='';$('capBody').value='';$('capDate').min=new Date().toISOString().slice(0,10);$('capDate').value='';show('capsuleModal')};
+}
+$('saveCapsule').onclick=()=>{let body=$('capBody').value.trim(),date=$('capDate').value;if(!body||!date){toast('متن نامه و تاریخ باز شدن را وارد کن.');return}if(new Date(date+'T23:59:59').getTime()<Date.now()){toast('تاریخ باید امروز یا آینده باشد.');return}capsules.push({id:Date.now()+Math.random(),title:$('capTitle').value.trim(),body,unlock:date,created:Date.now()});put(CAPS,capsules);hide('capsuleModal');renderCapsules();toast('نامه مهر و موم شد؛ تا روز خودش صبر می‌کند.')};
+$('featurePanel').addEventListener('click',e=>{let b=e.target.closest('[data-unseal]');if(b){let c=capsules.find(x=>x.id==b.dataset.unseal);if(!c)return;let env=document.createElement('div');env.className='envelope-stage';env.innerHTML=`<div class="readtag">A MESSAGE FROM YOUR PAST SELF</div><div class="envelope" id="animatedEnvelope"><div class="env-back"></div><div class="env-paper">برای تو، با عشق ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">♡</div></div><p style="font-size:11px;color:var(--muted)">برای باز کردن پاکت، روی آن بزن.</p>`;$('featurePanel').prepend(env);env.querySelector('.envelope').onclick=()=>{env.querySelector('.envelope').classList.add('open');setTimeout(()=>{let box=document.createElement('div');box.className='feature-card';box.innerHTML=`<h4>${esc(c.title||'نامه‌ای برای تو')}</h4><p style="white-space:pre-wrap;line-height:2.4">${esc(c.body)}</p>`;env.replaceWith(box);},1050)};window.scrollTo({top:0,behavior:'smooth'});return}let d=e.target.closest('[data-delcap]');if(d&&sure(d)){capsules=capsules.filter(x=>x.id!=d.dataset.delcap);put(CAPS,capsules);renderCapsules()}});
+function renderEvents(){openFeatureNav('events');let sorted=events.slice().sort((a,b)=>a.date.localeCompare(b.date));let rows=sorted.map(x=>{let dt=new Date(x.date+'T00:00:00'),days=Math.ceil((dt-new Date(new Date().toDateString()))/86400000);return `<div class="event-row"><div class="event-date">${new Intl.DateTimeFormat('fa-IR',{day:'numeric'}).format(dt)}<small>${new Intl.DateTimeFormat('fa-IR',{month:'short',year:'numeric'}).format(dt)}</small></div><div class="event-info"><b>${esc(x.title)}</b><small>${esc(x.note||'')} · ${days>=0?' '+num(days)+' روز مانده':'گذشته'}</small></div><button class="iconbtn" data-delev="${x.id}" title="حذف">×</button></div>`}).join('');
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>تقویم مناسبت‌های ما</h3><small style="color:var(--muted);font-size:10px">روزهایی که ارزش به خاطر سپردن دارند</small></div><button class="primary" id="addEvent">＋ مناسبت جدید</button></div>${rows||'<div class="empty"><div class="emptyicon">▦</div><h4>هنوز مناسبتی ثبت نکرده‌ای</h4><p>سالگرد، تولد یا هر روز مهم دیگری را اضافه کن.</p></div>'}`;
+ $('addEvent').onclick=()=>{ $('eventTitle').value='';$('eventDate').value='';$('eventNote').value='';initJalali();show('eventModal')};
+}
+$('saveEvent').onclick=()=>{let title=$('eventTitle').value.trim(),date=$('eventDate').value;if(!title||!date){toast('عنوان و تاریخ مناسبت را وارد کن.');return}events.push({id:Date.now()+Math.random(),title,date,note:$('eventNote').value.trim()});put(EVTS,events);hide('eventModal');renderEvents();toast('مناسبت به تقویمت اضافه شد.')};
+$('featurePanel').addEventListener('click',e=>{let b=e.target.closest('[data-delev]');if(b&&sure(b)){events=events.filter(x=>x.id!=b.dataset.delev);put(EVTS,events);renderEvents()}});
+function renderGallery(){openFeatureNav('gallery');let cards=photos.map(x=>`<div class="photo-card"><img src="${x.src}" alt="${esc(x.title)}"><div><b>${esc(x.title||'یک خاطره')}</b><small>${esc(x.note||fmt(x.created))}</small><button class="openletter" data-delphoto="${x.id}" style="display:block;margin-top:5px">حذف عکس ×</button></div></div>`).join('');
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>گالری خاطرات</h3><small style="color:var(--muted);font-size:10px">قاب‌هایی از لحظه‌های دوست‌داشتنی</small></div><button class="primary" id="addPhoto">＋ افزودن عکس</button></div><div class="gallery-grid">${cards||'<div class="empty" style="grid-column:1/-1"><div class="emptyicon">▧</div><h4>گالری‌ات هنوز خالی است</h4><p>اولین عکس خاطره‌انگیزتان را اضافه کن.</p></div>'}</div>`;
+ $('addPhoto').onclick=()=>{ $('photoFile').value='';$('photoTitle').value='';$('photoNote').value='';show('photoModal')};
+}
+$('savePhoto').onclick=()=>{let file=$('photoFile').files[0];if(!file){toast('اول یک عکس انتخاب کن.');return}if(!file.type.startsWith('image/')){toast('فقط فایل تصویری قابل قبول است.');return}if(file.size>12*1024*1024){toast('حجم عکس باید کمتر از ۱۲ مگابایت باشد.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let src=canvas.toDataURL('image/jpeg',.78);photos.push({id:Date.now()+Math.random(),title:$('photoTitle').value.trim(),note:$('photoNote').value.trim(),src,created:Date.now()});try{put(PHOTOS,photos);hide('photoModal');renderGallery();toast('خاطره به گالری اضافه شد ♡')}catch(err){photos.pop();toast('فضای ذخیره مرورگر کافی نیست؛ چند عکس قدیمی را حذف کن.')}};img.src=reader.result};reader.readAsDataURL(file)};
+$('featurePanel').addEventListener('click',e=>{let b=e.target.closest('[data-delphoto]');if(b&&sure(b)){photos=photos.filter(x=>x.id!=b.dataset.delphoto);put(PHOTOS,photos);renderGallery()}});
+$('capsuleNav').onclick=renderCapsules;$('eventsNav').onclick=renderEvents;$('galleryNav').onclick=renderGallery;
+
+
+// شیشه‌ی دلیل‌ها
+const WHY='dearyou_reasons_v1';let reasons=JSON.parse(localStorage.getItem(WHY)||'[]'),lastReason=null;
+// جای و رنگ هر قلب از شناسه‌اش ساخته می‌شود تا با هر بار باز کردن جابه‌جا نشود
+function heartHTML(r){let h=Math.floor(r.id*1000)%2147483647||1;h=h*48271%2147483647;const colors=['#e63956','#ff5c8a','#e08a00','#8e5bd6','#2f7fd0','#23906c','#b23a5e','#f2603f'];const m=n=>Math.floor((h=h*48271%2147483647)/2147483647*n);return `<button type="button" class="jh" style="margin:${m(18)}px ${m(14)}px ${m(10)}px ${m(14)}px" data-why="${r.id}" aria-pressed="false"><i style="color:${colors[h%colors.length]}">♥</i><small>${new Intl.DateTimeFormat('fa-IR',{month:'numeric',day:'numeric'}).format(new Date(r.created||Math.floor(r.id)))}</small></button>`}
+function renderJar(){openFeatureNav('jar');lastReason=null;
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>شیشه‌ی دلیل‌ها</h3><small style="color:var(--muted);font-size:11px">دلیل‌هایت را داخل شیشه بینداز و برای بیرون کشیدن یکی، روی یک قلب بزن، یا برای انتخاب اتفاقی روی جای خالی شیشه.</small></div></div><div class="jar-wrap"><div class="jar"><div class="glass" id="drawReason">${reasons.map(heartHTML).join('')}</div></div><div id="reasonOut" aria-live="polite"></div><div class="jar-add"><input id="reasonText" class="field" maxlength="200" placeholder="دوستت دارم چون..."><button class="primary" id="addReason">بینداز توی شیشه</button></div><small style="color:var(--muted)">${num(reasons.length)} دلیل در شیشه</small></div>`;
+ $('addReason').onclick=()=>{let t=$('reasonText').value.trim();if(!t){toast('اول یک دلیل بنویس.');return}reasons.push({id:Date.now()+Math.random(),text:t,created:Date.now()});put(WHY,reasons);renderJar();toast('افتاد توی شیشه ♡')};
+ $('reasonText').onkeydown=e=>{if(e.key==='Enter')$('addReason').click()};
+ $('drawReason').onclick=e=>{if(!reasons.length){toast('شیشه خالی است؛ اولین دلیل را بنویس.');return}let pool=reasons.length>1?reasons.filter(r=>r.id!==lastReason):reasons,hit=e.target.closest('[data-why]'),r=hit?reasons.find(x=>x.id==hit.dataset.why):pool[Math.floor(Math.random()*pool.length)];lastReason=r.id;document.querySelectorAll('[data-why]').forEach(b=>{let on=b.dataset.why==r.id;b.classList.toggle('picked',on);b.setAttribute('aria-pressed',on)});let j=$('drawReason');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');$('reasonOut').innerHTML=`<div class="note">${esc(r.text)}<br><small style="display:block;color:var(--muted);font-size:11px">نوشته‌شده در ${new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeStyle:'short'}).format(new Date(r.created||Math.floor(r.id)))}</small><button class="openletter" id="delReason">حذف این دلیل</button></div>`;$('delReason').onclick=()=>{if(!sure($('delReason')))return;reasons=reasons.filter(x=>x.id!==r.id);put(WHY,reasons);renderJar()}};
+}
+$('jarNav').onclick=renderJar;
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(activeFeature){backToLetters();b.classList.add('active')}}));
+
+// تقویم شمسی برای مناسبت‌ها
+const jFmt=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const jParts=d=>{const p=jFmt.formatToParts(d),g=t=>parseInt(p.find(x=>x.type===t).value,10);return[g('year'),g('month'),g('day')]};
+function jToISO(y,m,d){let t=new Date(y+621,2,18,12);for(let i=0;i<370;i++){const[a,b,c]=jParts(t);if(a===y&&b===m&&c===d)return[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');t.setDate(t.getDate()+1)}return''}
+function syncJalali(){const y=+$('jYear').value,m=+$('jMonth').value;let max=m<=6?31:m<=11?30:(jToISO(y,12,30)?30:29),d=Math.min(+$('jDay').value||1,max);$('jDay').innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${num(i+1)}</option>`).join('');$('jDay').value=d;$('eventDate').value=jToISO(y,m,d)}
+function initJalali(){const[y,m,d]=jParts(new Date()),year=n=>new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(n);$('jYear').innerHTML=Array.from({length:61},(_,i)=>y-50+i).map(v=>`<option value="${v}">${year(v)}</option>`).join('');$('jMonth').innerHTML=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'].map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('jYear').value=y;$('jMonth').value=m;$('jDay').innerHTML=`<option value="${d}"></option>`;syncJalali()}
+['jYear','jMonth','jDay'].forEach(id=>$(id).onchange=syncJalali);
+</script>
+</body></html>
