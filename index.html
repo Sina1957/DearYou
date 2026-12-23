@@ -188,11 +188,11 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:1
 /* پس‌زمینه عکس‌ها در همه‌ی صفحه‌ها */
 .bg-slides{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
 .bg-slides .slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;animation:bgFade 40s linear infinite;will-change:opacity}
-.bg-slides .slide:nth-child(1){background-image:url("backgrounds/1.jpg");animation-delay:0s}
-.bg-slides .slide:nth-child(2){background-image:url("backgrounds/2.jpg");animation-delay:8s}
-.bg-slides .slide:nth-child(3){background-image:url("backgrounds/3.jpg");animation-delay:16s}
-.bg-slides .slide:nth-child(4){background-image:url("backgrounds/4.jpg");animation-delay:24s}
-.bg-slides .slide:nth-child(5){background-image:url("backgrounds/5.jpg");animation-delay:32s}
+.bg-slides .slide:nth-child(1){background-image:url("backgrounds/1.jpg"),linear-gradient(135deg,#f6e3e6,#eae2f0);animation-delay:0s}
+.bg-slides .slide:nth-child(2){background-image:url("backgrounds/2.jpg"),linear-gradient(150deg,#f3e7dc,#f1e0e6);animation-delay:8s}
+.bg-slides .slide:nth-child(3){background-image:url("backgrounds/3.jpg"),linear-gradient(135deg,#e6ecf3,#f5e4e8);animation-delay:16s}
+.bg-slides .slide:nth-child(4){background-image:url("backgrounds/4.jpg"),linear-gradient(160deg,#f7e5e3,#e9e4ef);animation-delay:24s}
+.bg-slides .slide:nth-child(5){background-image:url("backgrounds/5.jpg"),linear-gradient(140deg,#efe4ee,#f6e6de);animation-delay:32s}
 @keyframes bgFade{0%{opacity:0}4%{opacity:1}16%{opacity:1}20%{opacity:0}100%{opacity:0}}
 .bg-scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#f3eef0b3,#f3eef0b3),radial-gradient(circle at 100% 0,#f6dfe394 0,transparent 42%),radial-gradient(circle at 0 100%,#dfe4ee94 0,transparent 42%)}
 @media(prefers-reduced-motion:reduce){.bg-slides .slide{animation:none;opacity:1;transition:none}}
@@ -222,7 +222,7 @@ body{background:transparent!important}
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="brandmark">♡</div><div class="brandname">Dear You<small>PERSONAL LOVE JOURNAL</small></div></div>
- <div class="topright"><span class="datechip" id="today"></span><button class="iconbtn" id="backup" title="پشتیبان‌گیری">⇧</button><button class="iconbtn" id="settings" title="تنظیمات و قفل">⚙</button></div>
+ <div class="topright"><span class="datechip" id="today"></span><button class="iconbtn" id="cloud" title="ذخیره‌ی آنلاین و همگام‌سازی">☁</button><button class="iconbtn" id="backup" title="پشتیبان‌گیری">⇧</button><button class="iconbtn" id="settings" title="تنظیمات و قفل">⚙</button></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
@@ -273,6 +273,15 @@ body{background:transparent!important}
  <label class="fieldlabel" for="nameSetting">نامی که در دفتر نمایش داده می‌شود</label><input class="field" id="nameSetting" maxlength="35" placeholder="مثلاً: برای یسنا">
  <label class="fieldlabel" for="pinSetting">رمز خصوصی دفتر (اختیاری، ۴ تا ۱۲ رقم)</label><input class="field" id="pinSetting" class="field" type="password" inputmode="numeric" maxlength="12" placeholder="برای فعال‌کردن قفل، رمز بگذار">
  <div class="modalfoot"><button class="btnlight btndanger" id="removePin">برداشتن رمز</button><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div>
+ <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
+ <label class="fieldlabel">عکس‌های پس‌زمینه‌ی دفتر (تا ۵ عکس)</label>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+  <label class="btnlight" for="bgFiles" style="cursor:pointer;display:inline-block">انتخاب عکس‌ها</label>
+  <input id="bgFiles" type="file" accept="image/*" multiple style="display:none">
+  <button class="btnlight btndanger" id="clearBg" type="button">حذف عکس‌ها</button>
+  <span id="bgStatus" style="font-size:10px;color:var(--muted)"></span>
+ </div>
+ <p style="font-size:10px;color:#aaa197;line-height:2;margin:8px 0 0">عکس‌ها در همین مرورگر ذخیره می‌شوند و در همه‌ی صفحه‌ها با یک لایه‌ی نیمه‌شفاف نمایش داده می‌شوند.</p>
  <p style="font-size:10px;color:#aaa197;line-height:2;margin:17px 0 0">توجه: این قفل برای استفاده شخصی و جلوگیری از بازشدن اتفاقی است؛ رمزنگاری حرفه‌ای یا محافظت در برابر دسترسی فنی به فایل‌های مرورگر نیست.</p>
 </div></div>
 <div class="lock" id="lock"><div class="lockbox"><div class="brandmark">♡</div><h2>دفتر خصوصی تو</h2><p>برای ورود، رمز عبورت را وارد کن.</p><input id="unlockPin" class="field" type="password" inputmode="numeric" placeholder="••••"><button class="primary" id="unlock" style="width:100%">باز کردن دفتر</button><p id="lockError" style="color:#a86663"></p></div></div>
@@ -387,5 +396,116 @@ function jToISO(y,m,d){let t=new Date(y+621,2,18,12);for(let i=0;i<370;i++){cons
 function syncJalali(){const y=+$('jYear').value,m=+$('jMonth').value;let max=m<=6?31:m<=11?30:(jToISO(y,12,30)?30:29),d=Math.min(+$('jDay').value||1,max);$('jDay').innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${num(i+1)}</option>`).join('');$('jDay').value=d;$('eventDate').value=jToISO(y,m,d)}
 function initJalali(){const[y,m,d]=jParts(new Date()),year=n=>new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(n);$('jYear').innerHTML=Array.from({length:61},(_,i)=>y-50+i).map(v=>`<option value="${v}">${year(v)}</option>`).join('');$('jMonth').innerHTML=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'].map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('jYear').value=y;$('jMonth').value=m;$('jDay').innerHTML=`<option value="${d}"></option>`;syncJalali()}
 ['jYear','jMonth','jDay'].forEach(id=>$(id).onchange=syncJalali);
+
+// انتخاب عکس‌های پس‌زمینه از دستگاه کاربر
+const BGK='dearyou_bg_v1';let bgPhotos=[];try{bgPhotos=JSON.parse(localStorage.getItem(BGK)||'[]')||[]}catch(e){bgPhotos=[]}
+function applyBg(){
+ const slides=document.querySelectorAll('.bg-slides .slide');
+ slides.forEach((s,i)=>{const p=bgPhotos[i];if(bgPhotos.length){if(p){s.style.backgroundImage=`url("${p}")`;s.style.display=''}else s.style.display='none'}else{s.style.display='';s.style.backgroundImage=''}});
+ if($('bgStatus'))$('bgStatus').textContent=bgPhotos.length?`${num(bgPhotos.length)} عکس فعال است`:'عکسی انتخاب نشده';
+}
+function shrinkBg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const max=1600,w=im.width,h=im.height,s=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82))};im.onerror=()=>rej(new Error('bad image'));im.src=r.result};r.onerror=()=>rej(new Error('read error'));r.readAsDataURL(file)})}
+$('bgFiles').onchange=async e=>{
+ const files=[...e.target.files].slice(0,Math.max(0,5-bgPhotos.length));e.target.value='';
+ if(!files.length){toast(bgPhotos.length>=5?'حداکثر ۵ عکس می‌شود انتخاب کرد.':'عکسی انتخاب نشد.');return}
+ try{
+  for(const f of files)bgPhotos.push(await shrinkBg(f));
+  localStorage.setItem(BGK,JSON.stringify(bgPhotos));
+  applyBg();toast('عکس‌های پس‌زمینه ذخیره شد ♡');
+ }catch(err){
+  try{localStorage.setItem(BGK,JSON.stringify(bgPhotos))}catch(e){}
+  applyBg();toast('حافظه‌ی مرورگر پر شد؛ چند عکس کمتر یا کوچک‌تر انتخاب کن.');
+ }
+};
+$('clearBg').onclick=()=>{bgPhotos=[];localStorage.removeItem(BGK);applyBg();toast('عکس‌های پس‌زمینه پاک شد.')};
+applyBg();
+</script>
+<div class="overlay" id="cloudModal"><div class="modal" style="max-width:470px">
+ <div class="modalhead"><h3>ذخیره‌ی آنلاین بین دستگاه‌ها</h3><button class="close" data-close="cloudModal">×</button></div>
+ <div id="cloudSetup">
+  <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 10px">نامه‌ها، تنظیمات، عکس‌ها و پس‌زمینه‌ها در یک حساب آنلاین ذخیره می‌شوند تا روی هر گوشی و کامپیوتری که وارد شوی در دسترس باشند.</p>
+  <details style="margin-bottom:12px"><summary style="font-size:11px;color:var(--accent);cursor:pointer">راهنمای ساخت حساب و جدول در Supabase</summary>
+   <ol style="font-size:10px;color:var(--muted);line-height:2.1;padding-right:18px;margin:8px 0">
+    <li>در supabase.com یک پروژه‌ی رایگان بساز.</li>
+    <li>در منوی SQL Editor کد زیر را بچسبان و Run کن.</li>
+    <li>در Project Settings → API، آدرس Project URL و کلید anon/public را کپی کن و اینجا بگذار.</li>
+    <li>اگر ورود بدون تأیید ایمیل می‌خواهی، در Authentication → Sign In / Providers گزینه‌ی Confirm email را خاموش کن.</li>
+   </ol>
+   <textarea id="cloudSql" class="field" dir="ltr" readonly style="min-height:150px;font-size:10px;line-height:1.7;margin-bottom:8px"></textarea>
+   <button class="btnlight" id="copySql" type="button">کپی کد</button>
+  </details>
+  <label class="fieldlabel" for="cloudUrl">آدرس پروژه (Project URL)</label><input class="field" id="cloudUrl" dir="ltr" placeholder="https://xxxx.supabase.co">
+  <label class="fieldlabel" for="cloudKey">کلید anon / publishable</label><input class="field" id="cloudKey" dir="ltr" placeholder="eyJ... یا sb_publishable_...">
+  <div class="modalfoot"><span></span><button class="primary" id="saveCloudCfg">ذخیره و ادامه</button></div>
+ </div>
+ <div id="cloudAuth" style="display:none">
+  <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 12px">با ایمیل و رمز وارد شو. اگر حساب نداری، «ساخت حساب» را بزن.</p>
+  <label class="fieldlabel" for="cloudEmail">ایمیل</label><input class="field" id="cloudEmail" dir="ltr" type="email" autocomplete="email" placeholder="you@example.com">
+  <label class="fieldlabel" for="cloudPass">رمز (حداقل ۶ کاراکتر)</label><input class="field" id="cloudPass" dir="ltr" type="password" autocomplete="current-password" placeholder="••••••">
+  <div class="modalfoot" style="flex-wrap:wrap"><button class="btnlight" id="cloudChangeCfg" type="button">تغییر آدرس/کلید</button><div style="display:flex;gap:8px"><button class="btnlight" id="cloudSignUp" type="button">ساخت حساب</button><button class="primary" id="cloudSignIn">ورود و همگام‌سازی</button></div></div>
+ </div>
+ <div id="cloudPanel" style="display:none">
+  <p id="cloudState" style="font-size:12px;line-height:2;margin:0 0 12px"></p>
+  <div class="modalfoot" style="flex-wrap:wrap"><button class="btnlight" id="cloudSignOut" type="button">خروج از حساب</button><div style="display:flex;gap:8px"><button class="btnlight" id="cloudNow" type="button">همگام‌سازی الان</button><button class="primary" data-close="cloudModal">بستن</button></div></div>
+  <p style="font-size:10px;color:#aaa197;line-height:2;margin:14px 0 0">تغییرات هر دستگاه به‌طور خودکار با حساب تو همگام می‌شود.</p>
+ </div>
+</div></div>
+<script>
+(function(){
+const CLOUD_CFG='dearyou_cloud_v1',CLOUD_SES='dearyou_cloud_session_v1',META='dearyou_meta_v1';
+const TRACK=[DB,CFG,CAPS,EVTS,PHOTOS,WHY,BGK];
+const KEYMAP={[DB]:'letters',[CFG]:'settings',[CAPS]:'capsules',[EVTS]:'events',[PHOTOS]:'photos',[WHY]:'reasons',[BGK]:'bg'};
+const _set=Storage.prototype.setItem,_rm=Storage.prototype.removeItem;
+const SQL=[
+ 'create table if not exists public.journals (',
+ '  user_id uuid primary key references auth.users(id) on delete cascade,',
+ '  data jsonb not null default \'{}\'::jsonb,',
+ '  updated_at timestamptz not null default now()',
+ ');',
+ 'alter table public.journals enable row level security;',
+ 'drop policy if exists "journal_own" on public.journals;',
+ 'create policy "journal_own" on public.journals',
+ '  for all to authenticated',
+ '  using (auth.uid() = user_id)',
+ '  with check (auth.uid() = user_id);'
+].join('\n');
+let cloudCfg={url:'',key:''},cloudSes=null,cloudMeta={};
+try{let c=JSON.parse(localStorage.getItem(CLOUD_CFG)||'null');if(c&&typeof c==='object')cloudCfg={url:c.url||'',key:c.key||''}}catch(e){}
+try{cloudSes=JSON.parse(localStorage.getItem(CLOUD_SES)||'null')}catch(e){cloudSes=null}
+try{cloudMeta=JSON.parse(localStorage.getItem(META)||'{}')||{}}catch(e){cloudMeta={}}
+let cloudApplying=false,cloudDirty=false,cloudTimer=null,cloudSyncing=false,cloudTouchTimer=null;
+function cloudReady(){return !!(cloudCfg.url&&cloudCfg.key)}
+function cloudUrl(p){return cloudCfg.url.replace(/\/+$/,'')+p}
+function readLocalBlob(){let b={};TRACK.forEach(k=>{let raw=localStorage.getItem(k);try{b[KEYMAP[k]]=raw?JSON.parse(raw):null}catch(e){b[KEYMAP[k]]=null}});return b}
+function hasContent(b){if(!b)return false;return ['letters','capsules','events','photos','reasons','bg'].some(k=>Array.isArray(b[k])&&b[k].length)||hasSettings(b.settings)}
+function hasSettings(s){return !!(s&&(s.name||s.pin))}
+function mergeArr(a,b){let m=new Map;(a||[]).forEach(x=>m.set(String(x.id),x));(b||[]).forEach(x=>{let k=String(x.id),o=m.get(k);if(!o)m.set(k,x);else{let ta=o.updated||o.created||0,tb=x.updated||x.created||0;if(tb>ta)m.set(k,x)}});return[...m.values()]}
+function mergeBlob(local,remote){let out={letters:mergeArr(local.letters,remote.letters),capsules:mergeArr(local.capsules,remote.capsules),events:mergeArr(local.events,remote.events),photos:mergeArr(local.photos,remote.photos),reasons:mergeArr(local.reasons,remote.reasons)};out.settings=hasSettings(remote.settings)?remote.settings:local.settings;out.bg=(remote.bg&&remote.bg.length)?remote.bg:local.bg;return out}
+function writeLocalBlob(blob){cloudApplying=true;try{TRACK.forEach(k=>{let v=blob[KEYMAP[k]];if(v==null)_rm.call(localStorage,k);else _set.call(localStorage,k,JSON.stringify(v))})}finally{cloudApplying=false}}
+function authMsg(j,fallback){let m=(j&&(j.error_description||j.msg||j.message||j.error))||fallback||'خطا';if(/invalid login credentials/i.test(m))return 'ایمیل یا رمز درست نیست.';if(/email not confirmed/i.test(m))return 'اول ایمیلت را تأیید کن؛ لینک تأیید را در ایمیلت باز کن.';if(/already registered|already been registered/i.test(m))return 'این ایمیل قبلاً حساب شده؛ از «ورود» استفاده کن.';if(/password should be at least/i.test(m))return 'رمز باید حداقل ۶ کاراکتر باشد.';if(/invalid api key|no api key/i.test(m))return 'کلید anon درست نیست.';return m}
+async function cloudAuthFetch(path,body){let r=await fetch(cloudUrl(path),{method:'POST',headers:{'apikey':cloudCfg.key,'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authMsg(j,'ورود ناموفق بود'));return j}
+async function cloudToken(){if(!cloudSes)return null;if(Date.now()<cloudSes.expires_at-60000)return cloudSes.access_token;if(!cloudSes.refresh_token)return null;let j=await cloudAuthFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:cloudSes.refresh_token});cloudSes={...cloudSes,access_token:j.access_token,refresh_token:j.refresh_token||cloudSes.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000};_set.call(localStorage,CLOUD_SES,JSON.stringify(cloudSes));return cloudSes.access_token}
+async function cloudRest(path,opts){opts=opts||{};let t=await cloudToken();if(!t)throw new Error('وارد حساب نشده‌ای.');let h={'apikey':cloudCfg.key,'Authorization':'Bearer '+t,'Content-Type':'application/json'};if(opts.headers)Object.assign(h,opts.headers);let r=await fetch(cloudUrl('/rest/v1/'+path),{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined});if(!r.ok){let j=await r.json().catch(()=>({}));if(/relation .*journals.* does not exist/i.test(j.message||''))throw new Error('جدول journals ساخته نشده؛ کد SQL راهنما را در Supabase اجرا کن.');if(/invalid api key/i.test(j.message||''))throw new Error('کلید anon درست نیست.');throw new Error(j.message||j.hint||'خطای سرور')}if(r.status===204)return null;return r.json().catch(()=>null)}
+async function cloudPush(blob){let ts=new Date().toISOString();let res=await cloudRest('journals?on_conflict=user_id',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=representation'},body:{user_id:cloudSes.user_id,data:blob,updated_at:ts}});let row=Array.isArray(res)?res[0]:res;cloudMeta={lastSync:new Date().toISOString(),remoteTs:(row&&row.updated_at)||ts,pending:false};_set.call(localStorage,META,JSON.stringify(cloudMeta))}
+function applyRemote(row){writeLocalBlob(row.data||{});cloudMeta={lastSync:new Date().toISOString(),remoteTs:row.updated_at,pending:false};_set.call(localStorage,META,JSON.stringify(cloudMeta));cloudDirty=false;cloudSyncing=false;location.reload()}
+async function cloudSync(opts){opts=opts||{};if(!cloudReady()||!cloudSes||cloudSyncing)return;cloudSyncing=true;showCloudUI();try{let rows=await cloudRest('journals?select=data,updated_at&user_id=eq.'+encodeURIComponent(cloudSes.user_id));let remote=rows&&rows[0];let local=readLocalBlob();if(!remote){if(hasContent(local))await cloudPush(local);else await cloudPush(local)}else if(opts.initial&&!cloudMeta.lastSync&&hasContent(remote.data)&&hasContent(local)){let merged=mergeBlob(local,remote.data);writeLocalBlob(merged);cloudMeta={lastSync:new Date().toISOString(),remoteTs:remote.updated_at,pending:false};_set.call(localStorage,META,JSON.stringify(cloudMeta));if(JSON.stringify(merged)!==JSON.stringify(remote.data))await cloudPush(merged);cloudSyncing=false;if(JSON.stringify(merged)!==JSON.stringify(local)){location.reload();return}}else if(!hasContent(remote.data)&&hasContent(local)){await cloudPush(local)}else if(cloudDirty||cloudMeta.pending){await cloudPush(local)}else if(remote.updated_at!==cloudMeta.remoteTs){if(JSON.stringify(remote.data||{})!==JSON.stringify(local)){applyRemote(remote);return}cloudMeta.remoteTs=remote.updated_at;_set.call(localStorage,META,JSON.stringify(cloudMeta))}cloudDirty=false}catch(err){if(!opts.quiet)toast('همگام‌سازی نشد: '+err.message)}cloudSyncing=false;showCloudUI()}
+function showCloudUI(){if(!$('cloudModal'))return;let on=cloudReady(),signed=on&&!!cloudSes;$('cloudSetup').style.display=on?'none':'';$('cloudAuth').style.display=(on&&!signed)?'':'none';$('cloudPanel').style.display=signed?'':'none';if(!on){$('cloudUrl').value=cloudCfg.url||'';$('cloudKey').value=cloudCfg.key||''}if(signed)$('cloudState').innerHTML='وارد شده‌ای با <b dir="ltr">'+esc(cloudSes.email||'')+'</b><br>وضعیت: '+(cloudSyncing?'در حال همگام‌سازی…':(cloudDirty||cloudMeta.pending?'تغییرات در انتظار ذخیره':'همه‌چیز ذخیره شده ✓'));updateSaveInfo()}
+function updateSaveInfo(){let el=$('saveInfo');if(el)el.textContent=cloudSes?'همگام با حساب آنلاین ✓':'ذخیره محلی — برای همگام‌سازی روی ☁ بزن'}
+function cloudTouch(){if(cloudApplying)return;cloudMeta.pending=true;_set.call(localStorage,META,JSON.stringify(cloudMeta));cloudDirty=true;if(!cloudSes){return}clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSync({quiet:true}),1500);updateSaveInfo();if($('cloudModal')&&$('cloudModal').classList.contains('show'))showCloudUI()}
+Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&!cloudApplying&&TRACK.includes(String(k)))cloudTouch()};
+Storage.prototype.removeItem=function(k){_rm.call(this,k);if(this===localStorage&&!cloudApplying&&TRACK.includes(String(k)))cloudTouch()};
+$('cloudSql').value=SQL;
+$('copySql').onclick=()=>{let ta=$('cloudSql');ta.select();try{navigator.clipboard.writeText(SQL);toast('کد کپی شد.')}catch(e){document.execCommand('copy');toast('کد کپی شد.')}};
+$('cloud').onclick=()=>{showCloudUI();show('cloudModal')};
+$('saveCloudCfg').onclick=()=>{let u=$('cloudUrl').value.trim().replace(/\/+$/,''),k=$('cloudKey').value.trim();if(!/^https:\/\/\S+$/i.test(u)){toast('آدرس پروژه را درست وارد کن؛ مثل https://xxxx.supabase.co');return}if(!k){toast('کلید anon را وارد کن.');return}cloudCfg={url:u,key:k};_set.call(localStorage,CLOUD_CFG,JSON.stringify(cloudCfg));toast('ذخیره شد. حالا وارد حساب شو.');showCloudUI()};
+$('cloudChangeCfg').onclick=()=>{cloudCfg={url:'',key:''};_rm.call(localStorage,CLOUD_CFG);showCloudUI()};
+function setSession(j){cloudSes={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000,user_id:j.user.id,email:j.user.email};_set.call(localStorage,CLOUD_SES,JSON.stringify(cloudSes))}
+$('cloudSignIn').onclick=async()=>{let email=$('cloudEmail').value.trim(),pass=$('cloudPass').value;if(!email||!pass){toast('ایمیل و رمز را وارد کن.');return}try{let j=await cloudAuthFetch('/auth/v1/token?grant_type=password',{email,password:pass});setSession(j);cloudMeta={};_set.call(localStorage,META,'{}');cloudDirty=false;$('cloudPass').value='';hide('cloudModal');toast('وارد شدی؛ در حال همگام‌سازی…');await cloudSync({initial:true});toast('همگام‌سازی فعال شد ✓')}catch(err){toast(err.message)}};
+$('cloudSignUp').onclick=async()=>{let email=$('cloudEmail').value.trim(),pass=$('cloudPass').value;if(!email||!pass){toast('ایمیل و رمز را وارد کن.');return}if(pass.length<6){toast('رمز باید حداقل ۶ کاراکتر باشد.');return}try{let j=await cloudAuthFetch('/auth/v1/signup',{email,password:pass});if(j.access_token){setSession(j);cloudMeta={};_set.call(localStorage,META,'{}');cloudDirty=false;$('cloudPass').value='';hide('cloudModal');toast('حساب ساخته شد؛ در حال همگام‌سازی…');await cloudSync({initial:true})}else{toast('حساب ساخته شد؛ لینک تأیید را در ایمیلت باز کن و بعد وارد شو.')}}catch(err){toast(err.message)}};
+$('cloudSignOut').onclick=()=>{cloudSes=null;cloudDirty=false;cloudMeta={};_rm.call(localStorage,CLOUD_SES);_set.call(localStorage,META,'{}');toast('از حساب خارج شدی. داده‌ها روی این دستگاه می‌مانند.');showCloudUI()};
+$('cloudNow').onclick=()=>{cloudSync({}).then(()=>toast('همگام‌سازی انجام شد.'))};
+updateSaveInfo();
+if(cloudReady()&&cloudSes){cloudMeta.pending=!!cloudMeta.pending;setTimeout(()=>cloudSync({quiet:true}),900);setInterval(()=>{if(navigator.onLine!==false&&!cloudSyncing)cloudSync({quiet:true})},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!cloudSyncing)cloudSync({quiet:true})})}
+})();
 </script>
 </body></html>
