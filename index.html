@@ -269,6 +269,15 @@ body{font-family:Vazirmatn,sans-serif;color:var(--ink);background-color:var(--bg
 #editor .modalfoot button{min-height:44px}
 }
 </style>
+<style>[data-secret]{-webkit-text-security:disc}</style>
+<style>
+/* پس‌زمینه‌ی ثابت؛ کل عکس دیده می‌شود */
+.bg-slides .slide{animation:none;opacity:0}
+.bg-slides .slide:first-child{opacity:1}
+.bg-slides .slide.custom::before,.bg-slides .slide.custom::after{content:"";position:absolute;background-image:inherit;background-position:center;background-repeat:no-repeat}
+.bg-slides .slide.custom::before{inset:-40px;background-size:cover;filter:blur(24px)}
+.bg-slides .slide.custom::after{inset:0;background-size:contain}
+</style>
 </head>
 <body>
 <div class="bg-slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
@@ -325,20 +334,20 @@ body{font-family:Vazirmatn,sans-serif;color:var(--ink);background-color:var(--bg
 <div class="overlay" id="settingsModal"><div class="modal" style="max-width:460px">
  <div class="modalhead"><h3>تنظیمات دفتر</h3><button class="close" data-close="settingsModal">×</button></div>
  <label class="fieldlabel" for="nameSetting">نامی که در دفتر نمایش داده می‌شود</label><input class="field" id="nameSetting" maxlength="35" placeholder="مثلاً: برای یسنا">
- <label class="fieldlabel" for="pinSetting">رمز خصوصی دفتر (اختیاری، ۴ تا ۱۲ رقم)</label><input class="field" id="pinSetting" class="field" type="password" inputmode="numeric" maxlength="12" placeholder="برای فعال‌کردن قفل، رمز بگذار">
+ <label class="fieldlabel" for="pinSetting">رمز خصوصی دفتر (اختیاری، ۴ تا ۱۲ رقم)</label><input class="field" id="pinSetting" class="field" type="text" autocomplete="off" data-secret inputmode="numeric" maxlength="12" placeholder="برای فعال‌کردن قفل، رمز بگذار">
  <div class="modalfoot"><button class="btnlight btndanger" id="removePin">برداشتن رمز</button><button class="primary" id="saveSettings">ذخیره تنظیمات</button></div>
  <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
- <label class="fieldlabel">عکس‌های پس‌زمینه‌ی دفتر (تا ۵ عکس)</label>
+ <label class="fieldlabel">عکس‌های پس‌زمینه‌ی دفتر (یک عکس ثابت)</label>
  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
-  <label class="btnlight" for="bgFiles" style="cursor:pointer;display:inline-block">انتخاب عکس‌ها</label>
-  <input id="bgFiles" type="file" accept="image/*" multiple style="display:none">
+  <label class="btnlight" for="bgFiles" style="cursor:pointer;display:inline-block">انتخاب عکس</label>
+  <input id="bgFiles" type="file" accept="image/*" style="display:none">
   <button class="btnlight btndanger" id="clearBg" type="button">حذف عکس‌ها</button>
   <span id="bgStatus" style="font-size:12px;color:var(--muted)"></span>
  </div>
  <p style="font-size:12px;color:#6b625b;line-height:2;margin:8px 0 0">عکس‌ها در همین مرورگر ذخیره می‌شوند و در همه‌ی صفحه‌ها با یک لایه‌ی نیمه‌شفاف نمایش داده می‌شوند.</p>
   <p style="font-size:12px;color:#6b625b;line-height:2;margin:17px 0 0">رمز به‌صورت متن ساده ذخیره نمی‌شود؛ بااین‌حال این قفل، رمزنگاری نامه‌ها یا محافظت در برابر دسترسی فنی به فایل‌های مرورگر نیست.</p>
 </div></div>
-<div class="lock" id="lock"><div class="lockbox"><div class="brandmark">♡</div><h2>دفتر خصوصی تو</h2><p>برای ورود، رمز عبورت را وارد کن.</p><input id="unlockPin" class="field" type="password" inputmode="numeric" placeholder="••••"><button class="primary" id="unlock" style="width:100%">باز کردن دفتر</button><p id="lockError" style="color:#a86663"></p></div></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="brandmark">♡</div><h2>دفتر خصوصی تو</h2><p>برای ورود، رمز عبورت را وارد کن.</p><input id="unlockPin" class="field" type="text" autocomplete="off" data-secret inputmode="numeric" placeholder="••••"><button class="primary" id="unlock" style="width:100%">باز کردن دفتر</button><p id="lockError" style="color:#a86663"></p></div></div>
 <div class="toast" id="toast"></div>
 
 <div class="overlay" id="capsuleModal"><div class="modal">
@@ -442,7 +451,7 @@ const WHY='dearyou_reasons_v1';let reasons=JSON.parse(localStorage.getItem(WHY)|
 // جای و رنگ هر قلب از شناسه‌اش ساخته می‌شود تا با هر بار باز کردن جابه‌جا نشود
 function heartHTML(r){let h=Math.floor(r.id*1000)%2147483647||1;h=h*48271%2147483647;const colors=['#e63956','#ff5c8a','#e08a00','#8e5bd6','#2f7fd0','#23906c','#b23a5e','#f2603f'];const m=n=>Math.floor((h=h*48271%2147483647)/2147483647*n);return `<button type="button" class="jh" style="margin:${m(18)}px ${m(14)}px ${m(10)}px ${m(14)}px" data-why="${r.id}" aria-pressed="false"><i style="color:${colors[h%colors.length]}">♥</i><small>${new Intl.DateTimeFormat('fa-IR',{month:'numeric',day:'numeric'}).format(new Date(r.created||Math.floor(r.id)))}</small></button>`}
 function renderJar(){openFeatureNav('jar');lastReason=null;
- $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>شیشه‌ی دلیل‌ها</h3><small style="color:var(--muted);font-size:13px">دلیل‌هایت را داخل شیشه بینداز و برای بیرون کشیدن یکی، روی یک قلب بزن، یا برای انتخاب اتفاقی روی جای خالی شیشه.</small></div></div><div class="jar-wrap"><div class="jar"><div class="glass" id="drawReason">${reasons.map(heartHTML).join('')}</div></div><div id="reasonOut" aria-live="polite"></div><div class="jar-add"><input id="reasonText" class="field" maxlength="200" placeholder="دوستت دارم چون..."><button class="primary" id="addReason">بینداز توی شیشه</button></div><small style="color:var(--muted)">${num(reasons.length)} دلیل در شیشه</small></div>`;
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>شیشه‌ی دلیل‌ها</h3><small style="color:var(--muted);font-size:13px">دلیل‌هایت را داخل شیشه بینداز و برای بیرون کشیدن یکی، روی یک قلب بزن، یا برای انتخاب اتفاقی روی جای خالی شیشه.</small></div></div><div class="jar-wrap"><div class="jar"><div class="glass" id="drawReason">${reasons.map(heartHTML).join('')}</div></div><div id="reasonOut" aria-live="polite"></div><div class="jar-add"><input id="reasonText" name="reason" type="search" autocomplete="off" class="field" maxlength="200" placeholder="دوستت دارم چون..."><button class="primary" id="addReason">بینداز توی شیشه</button></div><small style="color:var(--muted)">${num(reasons.length)} دلیل در شیشه</small></div>`;
  $('addReason').onclick=()=>{let t=$('reasonText').value.trim();if(!t){toast('اول یک دلیل بنویس.');return}reasons.push({id:Date.now()+Math.random(),text:t,created:Date.now()});put(WHY,reasons);renderJar();toast('افتاد توی شیشه ♡')};
  $('reasonText').onkeydown=e=>{if(e.key==='Enter')$('addReason').click()};
  $('drawReason').onclick=e=>{if(!reasons.length){toast('شیشه خالی است؛ اولین دلیل را بنویس.');return}let pool=reasons.length>1?reasons.filter(r=>r.id!==lastReason):reasons,hit=e.target.closest('[data-why]'),r=hit?reasons.find(x=>x.id==hit.dataset.why):pool[Math.floor(Math.random()*pool.length)];lastReason=r.id;document.querySelectorAll('[data-why]').forEach(b=>{let on=b.dataset.why==r.id;b.classList.toggle('picked',on);b.setAttribute('aria-pressed',on)});let j=$('drawReason');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');$('reasonOut').innerHTML=`<div class="note">${esc(r.text)}<br><small style="display:block;color:var(--muted);font-size:13px">نوشته‌شده در ${new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeStyle:'short'}).format(new Date(r.created||Math.floor(r.id)))}</small><button class="openletter" id="delReason">حذف این دلیل</button></div>`;$('delReason').onclick=()=>{if(!sure($('delReason')))return;reasons=reasons.filter(x=>x.id!==r.id);put(WHY,reasons);renderJar()}};
@@ -462,15 +471,15 @@ function initJalali(){const[y,m,d]=jParts(new Date()),year=n=>new Intl.NumberFor
 const BGK='dearyou_bg_v1';let bgPhotos=[];try{bgPhotos=JSON.parse(localStorage.getItem(BGK)||'[]')||[]}catch(e){bgPhotos=[]}
 function applyBg(){
  const slides=document.querySelectorAll('.bg-slides .slide');
- slides.forEach((s,i)=>{const p=bgPhotos[i];if(bgPhotos.length){if(p){s.style.backgroundImage=`url("${p}")`;s.style.display=''}else s.style.display='none'}else{s.style.display='';s.style.backgroundImage=''}});
+ slides.forEach((s,i)=>{const p=i?null:bgPhotos[0];s.classList.toggle('custom',!!p);if(bgPhotos.length){if(p){s.style.backgroundImage=`url("${p}")`;s.style.display=''}else s.style.display='none'}else{s.style.display='';s.style.backgroundImage=''}});
  if($('bgStatus'))$('bgStatus').textContent=bgPhotos.length?`${num(bgPhotos.length)} عکس فعال است`:'عکسی انتخاب نشده';
 }
 function shrinkBg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const max=1600,w=im.width,h=im.height,s=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.82))};im.onerror=()=>rej(new Error('bad image'));im.src=r.result};r.onerror=()=>rej(new Error('read error'));r.readAsDataURL(file)})}
 $('bgFiles').onchange=async e=>{
- const files=[...e.target.files].slice(0,Math.max(0,5-bgPhotos.length));e.target.value='';
- if(!files.length){toast(bgPhotos.length>=5?'حداکثر ۵ عکس می‌شود انتخاب کرد.':'عکسی انتخاب نشد.');return}
+ const files=[...e.target.files].slice(0,1);e.target.value='';
+ if(!files.length){toast('عکسی انتخاب نشد.');return}
  try{
-  for(const f of files)bgPhotos.push(await shrinkBg(f));
+  bgPhotos=[await shrinkBg(files[0])];
   localStorage.setItem(BGK,JSON.stringify(bgPhotos));
   applyBg();toast('عکس‌های پس‌زمینه ذخیره شد ♡');
  }catch(err){
