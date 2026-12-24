@@ -429,7 +429,7 @@ $('clearBg').onclick=()=>{bgPhotos=[];localStorage.removeItem(BGK);applyBg();toa
 applyBg();
 </script>
 <div class="overlay" id="cloudModal"><div class="modal" style="max-width:470px">
- <div class="modalhead"><h3>ذخیره‌ی آنلاین بین دستگاه‌ها</h3><button class="close" data-close="cloudModal">×</button></div>
+  <div class="modalhead"><h3>ورود به دفتر خصوصی</h3><button class="close" data-close="cloudModal">×</button></div>
  <div id="cloudSetup">
   <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 10px">نامه‌ها، تنظیمات، عکس‌ها و پس‌زمینه‌ها در یک حساب آنلاین ذخیره می‌شوند تا روی هر گوشی و کامپیوتری که وارد شوی در دسترس باشند.</p>
   <details style="margin-bottom:12px"><summary style="font-size:11px;color:var(--accent);cursor:pointer">راهنمای ساخت حساب و جدول در Supabase</summary>
@@ -447,7 +447,7 @@ applyBg();
   <div class="modalfoot"><span></span><button class="primary" id="saveCloudCfg">ذخیره و ادامه</button></div>
  </div>
  <div id="cloudAuth" style="display:none">
-  <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 12px">با ایمیل و رمز وارد شو. اگر حساب نداری، «ساخت حساب» را بزن.</p>
+   <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 12px">برای ادامه، با ایمیل و رمزِ یکی از حساب‌های مجاز وارد شو.</p>
   <label class="fieldlabel" for="cloudEmail">ایمیل</label><input class="field" id="cloudEmail" dir="ltr" type="email" autocomplete="email" placeholder="you@example.com">
   <label class="fieldlabel" for="cloudPass">رمز (حداقل ۶ کاراکتر)</label><input class="field" id="cloudPass" dir="ltr" type="password" autocomplete="current-password" placeholder="••••••">
   <div class="modalfoot" style="flex-wrap:wrap"><button class="btnlight" id="cloudChangeCfg" type="button">تغییر آدرس/کلید</button><div style="display:flex;gap:8px"><button class="btnlight" id="cloudSignUp" type="button">ساخت حساب</button><button class="primary" id="cloudSignIn">ورود و همگام‌سازی</button></div></div>
