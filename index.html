@@ -416,7 +416,7 @@ $('saveSettings').onclick=async()=>{let p=$('pinSetting').value;if(p&&!/^\d{4,12
 $('removePin').onclick=()=>{delete cfg.pin;delete cfg.pinHash;delete cfg.pinSalt;saveCfg();$('pinSetting').value='';toast('قفل برداشته شد.')};
 $('settings').title='تنظیمات';$('backup').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Dear You',version:2,settings:{name:cfg.name},letters:data},null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='dear-you-backup.json';a.click();URL.revokeObjectURL(u);toast('فایل پشتیبان آماده شد.')};
 let pinBusy=false;
-async function unlockJournal(){if(pinBusy)return;let now=Date.now(),state={attempts:0,until:0};try{state={...state,...JSON.parse(localStorage.getItem(PIN_TRIES)||'{}')}}catch(e){}if(now<state.until){$('lockError').textContent='کمی صبر کن و دوباره تلاش کن.';return}pinBusy=true;$('unlock').disabled=true;try{let candidate=$('unlockPin').value,valid=false;if(cfg.pinHash&&cfg.pinSalt){let actual=await derivePin(candidate,b64ToBytes(cfg.pinSalt));valid=actual===cfg.pinHash}else if(cfg.pin){valid=candidate===cfg.pin;if(valid){let salt=crypto.getRandomValues(new Uint8Array(16));cfg.pinSalt=bytesToB64(salt);cfg.pinHash=await derivePin(candidate,salt);delete cfg.pin;saveCfg()}}if(valid){localStorage.removeItem(PIN_TRIES);$('lock').style.display='none';$('lock').classList.remove('pin-active');document.querySelector('.app').style.display='';$('unlockPin').value='';$('lockError').textContent='';if(typeof requireCloudLogin==='function'&&typeof cloudSes!=='undefined'&&!cloudSes){requireCloudLogin()}else if(!document.querySelector('.app')){document.documentElement.classList.remove('auth-gate')}else{document.documentElement.classList.remove('auth-gate')}}else{state.attempts=(state.attempts||0)+1;let wait=Math.min(60000,1000*Math.pow(2,Math.min(state.attempts-1,6)));state.until=Date.now()+wait;localStorage.setItem(PIN_TRIES,JSON.stringify(state));$('lockError').textContent='رمز درست نیست. چند لحظه صبر کن.';setTimeout(()=>{$('unlock').disabled=false;$('lockError').textContent=''},wait)}}catch(e){$('lockError').textContent=e.message||'بررسی رمز انجام نشد.'}finally{pinBusy=false;if(!state.until||Date.now()>=state.until)$('unlock').disabled=false}}
+async function unlockJournal(){if(pinBusy)return;let now=Date.now(),state={attempts:0,until:0};try{state={...state,...JSON.parse(localStorage.getItem(PIN_TRIES)||'{}')}}catch(e){}if(now<state.until){$('lockError').textContent='کمی صبر کن و دوباره تلاش کن.';return}pinBusy=true;$('unlock').disabled=true;try{let candidate=$('unlockPin').value,valid=false;if(cfg.pinHash&&cfg.pinSalt){let actual=await derivePin(candidate,b64ToBytes(cfg.pinSalt));valid=actual===cfg.pinHash}else if(cfg.pin){valid=candidate===cfg.pin;if(valid){let salt=crypto.getRandomValues(new Uint8Array(16));cfg.pinSalt=bytesToB64(salt);cfg.pinHash=await derivePin(candidate,salt);delete cfg.pin;saveCfg()}}if(valid){localStorage.removeItem(PIN_TRIES);$('lock').style.display='none';$('lock').classList.remove('pin-active');document.querySelector('.app').style.display='';$('unlockPin').value='';$('lockError').textContent='';if(typeof requireCloudLogin==='function'&&typeof cloudSes!=='undefined'&&!cloudSes){requireCloudLogin()}else{document.documentElement.classList.remove('auth-gate')}}else{state.attempts=(state.attempts||0)+1;let wait=Math.min(60000,1000*Math.pow(2,Math.min(state.attempts-1,6)));state.until=Date.now()+wait;localStorage.setItem(PIN_TRIES,JSON.stringify(state));$('lockError').textContent='رمز درست نیست. چند لحظه صبر کن.';setTimeout(()=>{$('unlock').disabled=false;$('lockError').textContent=''},wait)}}catch(e){$('lockError').textContent=e.message||'بررسی رمز انجام نشد.'}finally{pinBusy=false;if(!state.until||Date.now()>=state.until)$('unlock').disabled=false}}
 $('unlock').onclick=unlockJournal;$('unlockPin').addEventListener('keydown',e=>{if(e.key==='Enter')unlockJournal()});
 if(cfg.pin||cfg.pinHash){$('lock').classList.add('pin-active');$('lock').style.display='flex';document.querySelector('.app').style.display='none';document.documentElement.classList.remove('auth-gate')}
 updateHeader();render();
@@ -600,21 +600,7 @@ function authMsg(j,fallback){let m=(j&&(j.error_description||j.msg||j.message||j
  async function cloudAuthFetch(path,body){let r=await fetch(cloudUrl(path),{method:'POST',headers:{'apikey':cloudCfg.key,'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(authMsg(j,'ورود ناموفق بود'));return j}
   async function validateCloudSession(){let t=await cloudToken();if(!t)throw new Error('نشست ورود معتبر نیست.');let r=await fetch(cloudUrl('/auth/v1/user'),{headers:{'apikey':cloudCfg.key,'Authorization':'Bearer '+t}});if(!r.ok)throw new Error('نشست ورود منقضی شده؛ دوباره وارد شو.');let u=await r.json();if(!u||u.id!==cloudSes.user_id)throw new Error('نشست ورود معتبر نیست.');if(!ALLOWED_USERS.has(u.id))throw new Error('این حساب اجازه‌ی ورود به دفتر را ندارد.');return true}
  function openPrivateJournal(){document.documentElement.classList.remove('auth-gate');$('lock').classList.remove('pin-active');$('lock').style.display='none';hide('cloudModal')}
- function requireCloudLogin(){
-   // اگر قفل PIN فعال است، اول قفل PIN را نشان بده و از دروازه‌ی ابری صرف‌نظر کن
-   let pinOn=!!(cfg.pin||cfg.pinHash);
-   if(pinOn){
-     document.documentElement.classList.remove('auth-gate');
-     $('lock').classList.add('pin-active');
-     $('lock').style.display='flex';
-     document.querySelector('.app').style.display='none';
-     hide('cloudModal');
-     return;
-   }
-   document.documentElement.classList.add('auth-gate');
-   if(cloudSes){cloudSes=null;_rm.call(localStorage,CLOUD_SES)}
-   showCloudUI();show('cloudModal');
- }
+ function requireCloudLogin(){let pinOn=!!(cfg.pin||cfg.pinHash);if(pinOn){document.documentElement.classList.remove('auth-gate');$('lock').classList.add('pin-active');$('lock').style.display='flex';document.querySelector('.app').style.display='none';hide('cloudModal');return}document.documentElement.classList.add('auth-gate');if(cloudSes){cloudSes=null;_rm.call(localStorage,CLOUD_SES)}showCloudUI();show('cloudModal')}
  function showLoginError(message){let box=$('cloudAuthError');if(box){box.textContent=message;box.classList.add('show')}else toast(message)}
 async function cloudToken(){if(!cloudSes)return null;if(Date.now()<cloudSes.expires_at-60000)return cloudSes.access_token;if(!cloudSes.refresh_token)return null;let j=await cloudAuthFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:cloudSes.refresh_token});cloudSes={...cloudSes,access_token:j.access_token,refresh_token:j.refresh_token||cloudSes.refresh_token,expires_at:Date.now()+(j.expires_in||3600)*1000};_set.call(localStorage,CLOUD_SES,JSON.stringify(cloudSes));return cloudSes.access_token}
  async function cloudRest(path,opts){opts=opts||{};let t=await cloudToken();if(!t)throw new Error('AUTH_REQUIRED: نشست ورود معتبر نیست.');let h={'apikey':cloudCfg.key,'Authorization':'Bearer '+t,'Content-Type':'application/json'};if(opts.headers)Object.assign(h,opts.headers);let r=await fetch(cloudUrl('/rest/v1/'+path),{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined});if(!r.ok){let j=await r.json().catch(()=>({}));if(r.status===401||r.status===403)throw new Error('AUTH_REQUIRED: نشست ورود معتبر نیست؛ دوباره وارد شو.');if(/relation .*journals.* does not exist/i.test(j.message||''))throw new Error('جدول journals ساخته نشده؛ کد SQL راهنما را در Supabase اجرا کن.');if(/invalid api key/i.test(j.message||''))throw new Error('کلید anon درست نیست.');throw new Error(j.message||j.hint||'خطای سرور')}if(r.status===204)return null;return r.json().catch(()=>null)}
@@ -639,18 +625,7 @@ function setSession(j){cloudSes={access_token:j.access_token,refresh_token:j.ref
  $('cloudSignOut').onclick=()=>{cloudSes=null;cloudDirty=false;cloudMeta={};_rm.call(localStorage,CLOUD_SES);_set.call(localStorage,META,'{}');requireCloudLogin();toast('از حساب خارج شدی.')};
 $('cloudNow').onclick=()=>{cloudSync({}).then(()=>toast('همگام‌سازی انجام شد.'))};
 updateSaveInfo();
- // شروع: اگر PIN فعال است، اول قفل PIN؛ وگرنه دروازه‌ی ابری
- if(cfg.pin||cfg.pinHash){
-   document.documentElement.classList.remove('auth-gate');
-   $('lock').classList.add('pin-active');
-   $('lock').style.display='flex';
-   document.querySelector('.app').style.display='none';
-   hide('cloudModal');
- }else if(cloudReady()&&cloudSes){
-   validateCloudSession().then(()=>{openPrivateJournal();cloudMeta.pending=!!cloudMeta.pending;cloudSync({quiet:true});setInterval(()=>{if(navigator.onLine!==false&&!cloudSyncing)cloudSync({quiet:true})},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!cloudSyncing)validateCloudSession().then(()=>cloudSync({quiet:true})).catch(()=>requireCloudLogin())})}).catch(()=>requireCloudLogin())
- }else{
-   try{requireCloudLogin()}catch(e){}
- }
+ if(cfg.pin||cfg.pinHash){document.documentElement.classList.remove('auth-gate');$('lock').classList.add('pin-active');$('lock').style.display='flex';document.querySelector('.app').style.display='none';hide('cloudModal')}else if(cloudReady()&&cloudSes){validateCloudSession().then(()=>{openPrivateJournal();cloudMeta.pending=!!cloudMeta.pending;cloudSync({quiet:true});setInterval(()=>{if(navigator.onLine!==false&&!cloudSyncing)cloudSync({quiet:true})},20000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!cloudSyncing)validateCloudSession().then(()=>cloudSync({quiet:true})).catch(()=>requireCloudLogin())})}).catch(()=>requireCloudLogin())}else{try{requireCloudLogin()}catch(e){}}
 })();
 </script>
 </body></html>
