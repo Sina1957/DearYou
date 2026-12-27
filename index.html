@@ -283,6 +283,62 @@ body{font-family:Vazirmatn,sans-serif;color:var(--ink);background-color:var(--bg
 .readerpaper{background-image:none!important;background-color:#fffcfc!important}
 .readerpaper .readbody{line-height:40px;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,#eaded9 39px 40px)!important}
 </style>
+<style>
+
+/* ================= Dear You · Professional UI refresh ================= */
+:root{
+ --bg:#f7f3f1;--surface:#fffdfc;--surface2:#f5ecee;--ink:#34242d;--muted:#81747a;
+ --line:#eadfe2;--accent:#9c536b;--accent2:#efd9df;--green:#71877c;
+ --shadow:0 18px 55px rgba(69,39,52,.09);--radius:22px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif;background:radial-gradient(ellipse at 8% 5%,#f2dfe5 0,transparent 30%),radial-gradient(ellipse at 94% 88%,#e8e9f0 0,transparent 28%),var(--bg);color:var(--ink)}
+body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186,#ead1d8,#b8788d)}
+.app{max-width:1320px;padding:28px 34px 70px}
+.topbar{padding:8px 0 22px;border-color:#e8dce0}
+.brandmark{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#fff,#f5e5e9);border:1px solid #ead9df;color:#9c536b;font-size:25px;box-shadow:0 8px 22px #8b536b12}
+.brandname{font-size:17px;letter-spacing:-.5px}.brandname small{font-size:10px;letter-spacing:2px;color:#9a818a}
+.iconbtn{width:43px;height:43px;border-radius:15px;background:#fffdfc;box-shadow:0 5px 15px #53324208;transition:.2s}.iconbtn:hover{transform:translateY(-2px);border-color:#d7b9c3;color:var(--accent)}
+.datechip{border-radius:14px;background:#fff9;color:#77666e;border-color:#eadfe2}
+.layout{grid-template-columns:255px minmax(0,1fr);gap:32px;padding-top:32px}
+.profile{border:1px solid #ead9df;background:linear-gradient(145deg,#f4e0e5,#eee8ee);border-radius:23px;padding:23px;box-shadow:0 12px 32px #6b45510a}
+.profile .tiny{color:#8c6877}.profile h2{font-size:19px;color:#49333e}.profile p{color:#806f77}
+.navlabel{color:#9a858d;font-size:11px;font-weight:600;letter-spacing:.5px}
+.nav{gap:7px}.nav button{padding:13px 14px;border-radius:14px;color:#786b72;transition:background .2s,color .2s,transform .2s}
+.nav button:hover{transform:translateX(-2px);background:#fff9}.nav button.active{background:#fff;border:1px solid #eee2e6;color:#4b303c;box-shadow:0 7px 22px #5737470a}
+.nav .ico{color:#a15c73}.sidebottom{color:#9b8b91;border-color:#eadfe2}
+.welcome{margin:3px 0 29px}.welcome .overline{color:#a15b73;font-size:11px;letter-spacing:2.1px;font-weight:600}
+.welcome h1{font-size:clamp(27px,3.5vw,40px);font-weight:500;letter-spacing:-1.3px;color:#392832;margin:10px 0 7px}
+.welcome p{color:#81727a;font-size:14px}
+.primary{background:linear-gradient(135deg,#a85f78,#87465f);border-radius:14px;padding:13px 21px;box-shadow:0 9px 22px #914e671f;transition:transform .2s,box-shadow .2s,filter .2s}
+.primary:hover{background:linear-gradient(135deg,#974f69,#773b54);transform:translateY(-2px);box-shadow:0 13px 27px #914e672b}
+.stats{gap:14px;margin-bottom:32px}.stat{border-radius:20px;padding:19px;background:linear-gradient(145deg,#fffdfc,#fff9f8);border-color:#eee3e6;box-shadow:0 7px 25px #55324206;transition:transform .2s,box-shadow .2s}.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-icon{width:43px;height:43px;border-radius:15px;background:#f6e9ed;color:#a15b73}.stat strong{font-size:23px;color:#44303a}.stat span{color:#93848b}
+.sectionhead{margin-bottom:16px}.sectionhead h3{font-size:16px;color:#49343e}.sectionhead small{color:#9b8a91}
+.tools{gap:10px;margin-bottom:17px}.search{height:44px;border-radius:14px;background:#fff;border-color:#eadfe2;padding-right:42px}.searchwrap span{top:11px;right:15px;color:#a15b73}.filter{height:44px;border-radius:14px;background:#fff;border-color:#eadfe2;color:#796a72;padding:0 14px}
+.letter{border-radius:20px 8px 20px 8px;padding:21px;min-height:205px;border-color:#eee3e6;box-shadow:0 6px 20px #55324205;transition:transform .23s,box-shadow .23s,border-color .23s}.letter:hover{transform:translateY(-5px);box-shadow:0 18px 38px #57374712;border-color:#dfc5ce}.letter:before{width:4px;background:linear-gradient(180deg,#bd8194,#ead4db)}
+.lettermeta{color:#9b8b91}.tag{background:#f7ecef;color:#986077;border:1px solid #f0dfe5}.heart{font-size:20px}.letter h4{color:#49333e;font-size:16px}.excerpt{color:#82747a}.letterfoot{border-top:1px solid #f1e8ea;margin-top:19px;padding-top:13px}.openletter{color:#9b536b;font-weight:600}.empty{border-color:#e6d5dc;background:#fff9;border-radius:22px}.empty .emptyicon{color:#b77b8f}
+.footer{color:#a18f97;letter-spacing:1px}
+.overlay{background:rgba(43,27,37,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.modal{border:1px solid #f0e4e8;border-radius:25px;padding:29px;box-shadow:0 28px 90px #2918232e}.modalhead{margin-bottom:23px}.modalhead h3{font-size:18px;color:#49333e}.close{border-radius:12px;background:#f7ecef;color:#986077;transition:.2s}.close:hover{background:#f0dce3;transform:rotate(90deg)}
+.field{border:1px solid #e9dfe2;border-radius:13px;background:#fff;padding:13px 15px;color:#49343e;transition:border-color .2s,box-shadow .2s}.field:focus{border-color:#bd8498;box-shadow:0 0 0 4px #bd84981c}.fieldlabel{color:#76666e;font-weight:500}.btnlight{border-radius:12px;background:#fff;border-color:#eadfe2;color:#796a72;transition:.2s}.btnlight:hover{background:#f8eff2;border-color:#e3cbd4;color:#8f4e66}.btndanger{color:#a35c61}
+.readerpaper{border-radius:18px;border-color:#f0e5e8;background:linear-gradient(90deg,#fffdfc,#fffafa);padding:30px 34px}.readerpaper:before{background:linear-gradient(#bd8498,#ead4db)}.readtag{color:#a15b73;letter-spacing:1px}.readtitle{color:#49333e}.readdate{color:#9a8990}.readbody{color:#6d5c65}
+.toast{border:1px solid #ffffff20;border-radius:14px;background:#3d2b35;box-shadow:0 12px 35px #27172033}
+.lock{background:radial-gradient(ellipse at 20% 15%,#f2dfe5,transparent 38%),radial-gradient(ellipse at 85% 90%,#e6e6ef,transparent 35%),#f7f3f1}.lockbox{border:1px solid #ecdee3;border-radius:26px;padding:36px;box-shadow:0 25px 70px #57374713}.lockbox .brandmark{background:linear-gradient(145deg,#fff,#f4e3e8)}.lockbox h2{color:#49333e;font-size:21px}.lockbox p{color:#89777f}
+.feature-card,.event-row,.photo-card{border-radius:18px;border-color:#eee2e6;box-shadow:0 6px 20px #55324205}.feature-card h4,.event-info b{color:#49333e}.capsule{border-radius:22px;background:linear-gradient(135deg,#f4e4e7,#f0eaf0);border-color:#ead9df}.capsule .pill{color:#96556c;background:#fff}.event-date{background:#f6e9ed;color:#9b536b;border-radius:14px}.photo-card{overflow:hidden}.photo-card img{transition:transform .4s}.photo-card:hover img{transform:scale(1.04)}
+.jar .glass{border-color:#e3cbd4;background:linear-gradient(135deg,#fff9fb,#f5e6eb)}.jar::before{background:#92516a}.jar .jh.picked{border-color:#a15b73}
+/* Login screen: polished glass card, stable even when the optional photo is unavailable */
+.auth-gate #cloudModal.show{isolation:isolate;overflow:auto;background:linear-gradient(135deg,rgba(38,25,34,.72),rgba(91,55,72,.48)),url("photo_2026-12-24_18-17-52.jpg") center/cover no-repeat,#6f5260;backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px}
+.auth-gate #cloudModal.show:before{content:"";position:absolute;inset:-18px;background:linear-gradient(135deg,rgba(34,22,31,.25),rgba(112,68,86,.18)),url("photo_2026-12-24_18-17-52.jpg") center/cover no-repeat;filter:blur(13px);transform:scale(1.04);z-index:-1;pointer-events:none}
+.auth-gate #cloudModal .modal{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:38px 36px 31px;border:1px solid rgba(255,255,255,.78);border-radius:28px;background:rgba(255,253,252,.96);box-shadow:0 30px 100px rgba(26,13,22,.3);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.auth-gate #cloudModal .modalhead{margin-bottom:12px}.auth-gate #cloudModal .modalhead h3{font-size:24px;font-weight:600;letter-spacing:-.5px;color:#49313d}.auth-gate #cloudModal .modalhead:before{width:64px;height:64px;border-radius:21px;background:linear-gradient(145deg,#f6e3e9,#fff);color:#9c536b;font-size:32px;box-shadow:0 10px 28px #9c536b1c}
+.auth-gate #cloudModal .modalhead:after{font-size:10px;letter-spacing:2.5px;color:#a0838e}.auth-gate #cloudAuth>p{text-align:center;color:#86757d!important;line-height:2.1;margin:0 0 25px!important}.auth-gate #cloudAuth .fieldlabel{color:#6e5b65;font-size:13px;font-weight:600}.auth-gate #cloudAuth .field{height:52px;border-radius:14px;border-color:#eadde2;background:#fff;margin-bottom:18px}.auth-gate #cloudAuth .field:focus{border-color:#bd8498;box-shadow:0 0 0 4px #bd84981c}.auth-gate #cloudPass{margin-bottom:8px}.auth-gate #cloudAuth .password-wrap .field{padding-left:76px}.auth-gate #cloudAuth .password-toggle{top:9px;height:34px;border-radius:9px;background:#f7ecef;color:#94536a}.auth-gate #cloudAuth .modalfoot{margin-top:12px}.auth-gate #cloudSignIn{min-height:52px;border-radius:14px;background:linear-gradient(135deg,#a85f78,#87465f);box-shadow:0 10px 24px #914e6726;font-weight:600;letter-spacing:.1px}.auth-gate #cloudSignIn:hover{background:linear-gradient(135deg,#974f69,#773b54)}.auth-gate #cloudToggleMode{border-radius:13px;border-color:#eadde2;color:#8c5368;background:#fff}.auth-gate #cloudAuthError{border-radius:12px;background:#fff0f0;color:#a04455;line-height:1.9}.auth-gate #cloudAuth:after{color:#9a858e;font-size:11px;line-height:2.1;margin-top:22px}
+.auth-gate #cloudModal .modal:after{content:"یک فضای آرام برای نامه‌ها و خاطرات دونفره‌تان";display:block;text-align:center;color:#aa969e;font-size:11px;margin-top:17px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:20px}.sidebar{gap:12px}.nav button{padding:12px 13px}}
+@media(max-width:600px){.app{padding:16px 14px 44px}.topbar{padding-bottom:16px}.layout{padding-top:17px}.welcome{margin-bottom:22px}.welcome h1{font-size:28px}.stats{gap:8px}.stat{border-radius:16px;padding:12px 9px}.stat-icon{border-radius:12px}.letters{gap:11px}.letter{border-radius:18px 7px 18px 7px;padding:18px;min-height:185px}.modal{border-radius:21px;padding:19px}.readerpaper{padding:22px 20px}.auth-gate #cloudModal.show{padding:14px}.auth-gate #cloudModal .modal{padding:31px 22px 25px;border-radius:24px;max-height:calc(100dvh - 28px)}.auth-gate #cloudModal .modalhead h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
 </head>
 <body>
 <div class="bg-slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
