@@ -423,6 +423,20 @@ body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186
 .dy-float{position:fixed;z-index:61;pointer-events:none;color:#c0566a;font-size:26px;line-height:1;transform:translate(-50%,-50%);animation:dyFloatUp 1.25s cubic-bezier(.15,.7,.3,1) forwards;text-shadow:0 3px 8px #a3415c33;will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.jar .jh.picked,.jar .note,.jar .glass.shake,.dy-float{animation:none!important}.dy-float{display:none}}
 </style>
+<style>
+/* جلوه‌های همیشگی شیشه‌ی دلیل‌ها */
+@keyframes dyJarBreath{0%,100%{box-shadow:0 8px 24px #a3415c10,inset 0 0 0 #ffffff00}50%{box-shadow:0 14px 38px #a3415c2e,inset 0 0 26px #ffffff99}}
+@keyframes dyBob{50%{translate:0 -4px}}
+@keyframes dyTwinkle{0%,100%{opacity:.2;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(22deg)}}
+.jar .glass{animation:dyJarBreath 2.6s ease-in-out infinite;position:relative}
+.jar .glass.shake{animation:dyJarShake .6s ease,dyJarBreath 2.6s ease-in-out infinite!important}
+.jar .jh{animation:dyJhIn .45s ease both,dyBob 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*.23s + .45s)}
+.jar .glass::after{content:"✦";position:absolute;top:28px;left:20%;color:#dba7b8;font-size:15px;line-height:1;pointer-events:none;animation:dyTwinkle 2.2s ease-in-out infinite;z-index:1}
+.jar .jh.picked{animation:dyPick .85s cubic-bezier(.2,.8,.2,1) both!important}
+.jar:has(.jh.picked) .glass{animation:dyJarShake .6s ease,dyJarBreath 2.6s ease-in-out infinite!important}
+.jar .note{position:relative;border:1px solid #f0dcae;box-shadow:0 12px 30px #3a1f2a22}
+@media(prefers-reduced-motion:reduce){.jar .glass,.jar .glass.shake,.jar .glass::after,.jar .jh,.jar:has(.jh.picked) .glass{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="bg-slides" aria-hidden="true"><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
