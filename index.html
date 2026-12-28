@@ -284,60 +284,72 @@ body{font-family:Vazirmatn,sans-serif;color:var(--ink);background-color:var(--bg
 .readerpaper .readbody{line-height:40px;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,#eaded9 39px 40px)!important}
 </style>
 <style>
-
-/* ================= Dear You · Professional UI refresh ================= */
-:root{
- --bg:#f7f3f1;--surface:#fffdfc;--surface2:#f5ecee;--ink:#34242d;--muted:#81747a;
- --line:#eadfe2;--accent:#9c536b;--accent2:#efd9df;--green:#71877c;
- --shadow:0 18px 55px rgba(69,39,52,.09);--radius:22px;
-}
-html{scroll-behavior:smooth}
-body{font-family:Vazirmatn,sans-serif;background:radial-gradient(ellipse at 8% 5%,#f2dfe5 0,transparent 30%),radial-gradient(ellipse at 94% 88%,#e8e9f0 0,transparent 28%),var(--bg);color:var(--ink)}
-body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186,#ead1d8,#b8788d)}
-.app{max-width:1320px;padding:28px 34px 70px}
-.topbar{padding:8px 0 22px;border-color:#e8dce0}
-.brandmark{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#fff,#f5e5e9);border:1px solid #ead9df;color:#9c536b;font-size:25px;box-shadow:0 8px 22px #8b536b12}
-.brandname{font-size:17px;letter-spacing:-.5px}.brandname small{font-size:10px;letter-spacing:2px;color:#9a818a}
-.iconbtn{width:43px;height:43px;border-radius:15px;background:#fffdfc;box-shadow:0 5px 15px #53324208;transition:.2s}.iconbtn:hover{transform:translateY(-2px);border-color:#d7b9c3;color:var(--accent)}
-.datechip{border-radius:14px;background:#fff9;color:#77666e;border-color:#eadfe2}
-.layout{grid-template-columns:255px minmax(0,1fr);gap:32px;padding-top:32px}
-.profile{border:1px solid #ead9df;background:linear-gradient(145deg,#f4e0e5,#eee8ee);border-radius:23px;padding:23px;box-shadow:0 12px 32px #6b45510a}
-.profile .tiny{color:#8c6877}.profile h2{font-size:19px;color:#49333e}.profile p{color:#806f77}
-.navlabel{color:#9a858d;font-size:11px;font-weight:600;letter-spacing:.5px}
-.nav{gap:7px}.nav button{padding:13px 14px;border-radius:14px;color:#786b72;transition:background .2s,color .2s,transform .2s}
-.nav button:hover{transform:translateX(-2px);background:#fff9}.nav button.active{background:#fff;border:1px solid #eee2e6;color:#4b303c;box-shadow:0 7px 22px #5737470a}
-.nav .ico{color:#a15c73}.sidebottom{color:#9b8b91;border-color:#eadfe2}
-.welcome{margin:3px 0 29px}.welcome .overline{color:#a15b73;font-size:11px;letter-spacing:2.1px;font-weight:600}
-.welcome h1{font-size:clamp(27px,3.5vw,40px);font-weight:500;letter-spacing:-1.3px;color:#392832;margin:10px 0 7px}
-.welcome p{color:#81727a;font-size:14px}
-.primary{background:linear-gradient(135deg,#a85f78,#87465f);border-radius:14px;padding:13px 21px;box-shadow:0 9px 22px #914e671f;transition:transform .2s,box-shadow .2s,filter .2s}
-.primary:hover{background:linear-gradient(135deg,#974f69,#773b54);transform:translateY(-2px);box-shadow:0 13px 27px #914e672b}
-.stats{gap:14px;margin-bottom:32px}.stat{border-radius:20px;padding:19px;background:linear-gradient(145deg,#fffdfc,#fff9f8);border-color:#eee3e6;box-shadow:0 7px 25px #55324206;transition:transform .2s,box-shadow .2s}.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.stat-icon{width:43px;height:43px;border-radius:15px;background:#f6e9ed;color:#a15b73}.stat strong{font-size:23px;color:#44303a}.stat span{color:#93848b}
-.sectionhead{margin-bottom:16px}.sectionhead h3{font-size:16px;color:#49343e}.sectionhead small{color:#9b8a91}
-.tools{gap:10px;margin-bottom:17px}.search{height:44px;border-radius:14px;background:#fff;border-color:#eadfe2;padding-right:42px}.searchwrap span{top:11px;right:15px;color:#a15b73}.filter{height:44px;border-radius:14px;background:#fff;border-color:#eadfe2;color:#796a72;padding:0 14px}
-.letter{border-radius:20px 8px 20px 8px;padding:21px;min-height:205px;border-color:#eee3e6;box-shadow:0 6px 20px #55324205;transition:transform .23s,box-shadow .23s,border-color .23s}.letter:hover{transform:translateY(-5px);box-shadow:0 18px 38px #57374712;border-color:#dfc5ce}.letter:before{width:4px;background:linear-gradient(180deg,#bd8194,#ead4db)}
-.lettermeta{color:#9b8b91}.tag{background:#f7ecef;color:#986077;border:1px solid #f0dfe5}.heart{font-size:20px}.letter h4{color:#49333e;font-size:16px}.excerpt{color:#82747a}.letterfoot{border-top:1px solid #f1e8ea;margin-top:19px;padding-top:13px}.openletter{color:#9b536b;font-weight:600}.empty{border-color:#e6d5dc;background:#fff9;border-radius:22px}.empty .emptyicon{color:#b77b8f}
-.footer{color:#a18f97;letter-spacing:1px}
-.overlay{background:rgba(43,27,37,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.modal{border:1px solid #f0e4e8;border-radius:25px;padding:29px;box-shadow:0 28px 90px #2918232e}.modalhead{margin-bottom:23px}.modalhead h3{font-size:18px;color:#49333e}.close{border-radius:12px;background:#f7ecef;color:#986077;transition:.2s}.close:hover{background:#f0dce3;transform:rotate(90deg)}
-.field{border:1px solid #e9dfe2;border-radius:13px;background:#fff;padding:13px 15px;color:#49343e;transition:border-color .2s,box-shadow .2s}.field:focus{border-color:#bd8498;box-shadow:0 0 0 4px #bd84981c}.fieldlabel{color:#76666e;font-weight:500}.btnlight{border-radius:12px;background:#fff;border-color:#eadfe2;color:#796a72;transition:.2s}.btnlight:hover{background:#f8eff2;border-color:#e3cbd4;color:#8f4e66}.btndanger{color:#a35c61}
-.readerpaper{border-radius:18px;border-color:#f0e5e8;background:linear-gradient(90deg,#fffdfc,#fffafa);padding:30px 34px}.readerpaper:before{background:linear-gradient(#bd8498,#ead4db)}.readtag{color:#a15b73;letter-spacing:1px}.readtitle{color:#49333e}.readdate{color:#9a8990}.readbody{color:#6d5c65}
-.toast{border:1px solid #ffffff20;border-radius:14px;background:#3d2b35;box-shadow:0 12px 35px #27172033}
-.lock{background:radial-gradient(ellipse at 20% 15%,#f2dfe5,transparent 38%),radial-gradient(ellipse at 85% 90%,#e6e6ef,transparent 35%),#f7f3f1}.lockbox{border:1px solid #ecdee3;border-radius:26px;padding:36px;box-shadow:0 25px 70px #57374713}.lockbox .brandmark{background:linear-gradient(145deg,#fff,#f4e3e8)}.lockbox h2{color:#49333e;font-size:21px}.lockbox p{color:#89777f}
-.feature-card,.event-row,.photo-card{border-radius:18px;border-color:#eee2e6;box-shadow:0 6px 20px #55324205}.feature-card h4,.event-info b{color:#49333e}.capsule{border-radius:22px;background:linear-gradient(135deg,#f4e4e7,#f0eaf0);border-color:#ead9df}.capsule .pill{color:#96556c;background:#fff}.event-date{background:#f6e9ed;color:#9b536b;border-radius:14px}.photo-card{overflow:hidden}.photo-card img{transition:transform .4s}.photo-card:hover img{transform:scale(1.04)}
-.jar .glass{border-color:#e3cbd4;background:linear-gradient(135deg,#fff9fb,#f5e6eb)}.jar::before{background:#92516a}.jar .jh.picked{border-color:#a15b73}
-/* Login screen: polished glass card, stable even when the optional photo is unavailable */
-.auth-gate #cloudModal.show{isolation:isolate;overflow:auto;background:linear-gradient(135deg,rgba(38,25,34,.72),rgba(91,55,72,.48)),url("photo_2026-12-24_18-17-52.jpg") center/cover no-repeat,#6f5260;backdrop-filter:none;-webkit-backdrop-filter:none;padding:24px}
-.auth-gate #cloudModal.show:before{content:"";position:absolute;inset:-18px;background:linear-gradient(135deg,rgba(34,22,31,.25),rgba(112,68,86,.18)),url("photo_2026-12-24_18-17-52.jpg") center/cover no-repeat;filter:blur(13px);transform:scale(1.04);z-index:-1;pointer-events:none}
-.auth-gate #cloudModal .modal{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:38px 36px 31px;border:1px solid rgba(255,255,255,.78);border-radius:28px;background:rgba(255,253,252,.96);box-shadow:0 30px 100px rgba(26,13,22,.3);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.auth-gate #cloudModal .modalhead{margin-bottom:12px}.auth-gate #cloudModal .modalhead h3{font-size:24px;font-weight:600;letter-spacing:-.5px;color:#49313d}.auth-gate #cloudModal .modalhead:before{width:64px;height:64px;border-radius:21px;background:linear-gradient(145deg,#f6e3e9,#fff);color:#9c536b;font-size:32px;box-shadow:0 10px 28px #9c536b1c}
-.auth-gate #cloudModal .modalhead:after{font-size:10px;letter-spacing:2.5px;color:#a0838e}.auth-gate #cloudAuth>p{text-align:center;color:#86757d!important;line-height:2.1;margin:0 0 25px!important}.auth-gate #cloudAuth .fieldlabel{color:#6e5b65;font-size:13px;font-weight:600}.auth-gate #cloudAuth .field{height:52px;border-radius:14px;border-color:#eadde2;background:#fff;margin-bottom:18px}.auth-gate #cloudAuth .field:focus{border-color:#bd8498;box-shadow:0 0 0 4px #bd84981c}.auth-gate #cloudPass{margin-bottom:8px}.auth-gate #cloudAuth .password-wrap .field{padding-left:76px}.auth-gate #cloudAuth .password-toggle{top:9px;height:34px;border-radius:9px;background:#f7ecef;color:#94536a}.auth-gate #cloudAuth .modalfoot{margin-top:12px}.auth-gate #cloudSignIn{min-height:52px;border-radius:14px;background:linear-gradient(135deg,#a85f78,#87465f);box-shadow:0 10px 24px #914e6726;font-weight:600;letter-spacing:.1px}.auth-gate #cloudSignIn:hover{background:linear-gradient(135deg,#974f69,#773b54)}.auth-gate #cloudToggleMode{border-radius:13px;border-color:#eadde2;color:#8c5368;background:#fff}.auth-gate #cloudAuthError{border-radius:12px;background:#fff0f0;color:#a04455;line-height:1.9}.auth-gate #cloudAuth:after{color:#9a858e;font-size:11px;line-height:2.1;margin-top:22px}
-.auth-gate #cloudModal .modal:after{content:"یک فضای آرام برای نامه‌ها و خاطرات دونفره‌تان";display:block;text-align:center;color:#aa969e;font-size:11px;margin-top:17px}
-@media(max-width:850px){.layout{grid-template-columns:1fr;gap:20px}.sidebar{gap:12px}.nav button{padding:12px 13px}}
-@media(max-width:600px){.app{padding:16px 14px 44px}.topbar{padding-bottom:16px}.layout{padding-top:17px}.welcome{margin-bottom:22px}.welcome h1{font-size:28px}.stats{gap:8px}.stat{border-radius:16px;padding:12px 9px}.stat-icon{border-radius:12px}.letters{gap:11px}.letter{border-radius:18px 7px 18px 7px;padding:18px;min-height:185px}.modal{border-radius:21px;padding:19px}.readerpaper{padding:22px 20px}.auth-gate #cloudModal.show{padding:14px}.auth-gate #cloudModal .modal{padding:31px 22px 25px;border-radius:24px;max-height:calc(100dvh - 28px)}.auth-gate #cloudModal .modalhead h3{font-size:22px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
+/* افکت‌های باز شدن نامه و بخش‌ها */
+@keyframes dyPaper{0%{opacity:0;transform:translateY(26px) rotateX(-16deg) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes dyInk{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes dyCardIn{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes dyRowIn{0%{opacity:0;transform:translateX(18px)}100%{opacity:1;transform:none}}
+@keyframes dyPhotoIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes dyJhIn{0%{opacity:0;filter:blur(4px);scale:.6}100%{opacity:1;filter:none;scale:1}}
+@keyframes dyNoteIn{0%{opacity:0;transform:translateY(18px) rotate(-4deg) scale(.9)}60%{opacity:1;transform:rotate(-1deg) scale(1.03)}100%{opacity:1;transform:rotate(-1deg)}}
+@keyframes dyBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
+@keyframes dyGlow{0%,100%{box-shadow:0 0 0 0 #b5797800}45%{box-shadow:0 0 0 7px #b5797826}}
+@keyframes dySealPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #a77d7655}50%{transform:scale(1.08);box-shadow:0 0 0 10px #a77d7600}}
+@keyframes dyGlint{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+.letters.dy-in .letter{animation:dyCardIn .55s cubic-bezier(.2,.8,.2,1) both}
+.openletter{transition:letter-spacing .2s,color .2s}
+.letter:hover .openletter{letter-spacing:.2px;color:#7c4d55}
+#reader.show .modal{animation:dyPaper .5s cubic-bezier(.2,.8,.2,1) both}
+#reader.show .readerpaper{position:relative;overflow:hidden;animation:dyPaper .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+#reader.show .readerpaper:after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,#ffffffb8 45%,transparent);pointer-events:none;animation:dyGlint .9s .25s ease both}
+#reader.show .readtitle{animation:dyInk .55s .12s ease both}
+#reader.show .readdate{animation:dyInk .55s .22s ease both}
+#reader.show .readbody{animation:dyInk .7s .3s ease both}
+#reader.show .readerfoot{animation:dyInk .6s .55s ease both}
+.dy-burst{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.dy-burst span{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:dyBurst 1.05s cubic-bezier(.15,.7,.3,1) forwards;text-shadow:0 2px 8px #0000001f;will-change:transform,opacity}
+#featurePanel .feature-head{animation:dyCardIn .4s ease both}
+#featurePanel .feature-grid>*{animation:dyCardIn .5s cubic-bezier(.2,.8,.2,1) both}
+#featurePanel .feature-grid>*:nth-child(2){animation-delay:.07s}
+#featurePanel .feature-grid>*:nth-child(3){animation-delay:.14s}
+#featurePanel .feature-grid>*:nth-child(4){animation-delay:.21s}
+#featurePanel .feature-grid>*:nth-child(5){animation-delay:.28s}
+#featurePanel .feature-grid>*:nth-child(6){animation-delay:.35s}
+#featurePanel .feature-grid>*:nth-child(n+7){animation-delay:.4s}
+#featurePanel .event-row{animation:dyRowIn .45s cubic-bezier(.2,.8,.2,1) both}
+#featurePanel .event-row:nth-of-type(2){animation-delay:.05s}
+#featurePanel .event-row:nth-of-type(3){animation-delay:.1s}
+#featurePanel .event-row:nth-of-type(4){animation-delay:.15s}
+#featurePanel .event-row:nth-of-type(5){animation-delay:.2s}
+#featurePanel .event-row:nth-of-type(n+6){animation-delay:.25s}
+.event-row{transition:transform .2s,box-shadow .2s,border-color .2s}
+.event-row:hover{transform:translateX(-4px);border-color:#e2d3ca;box-shadow:0 8px 20px #382a2010}
+.event-row .event-date{transition:transform .25s,background .25s}
+.event-row:hover .event-date{transform:rotate(-5deg) scale(1.05);background:#eadbd3}
+#featurePanel .gallery-grid>*{animation:dyPhotoIn .5s cubic-bezier(.2,.8,.2,1) both}
+#featurePanel .gallery-grid>*:nth-child(2){animation-delay:.06s}
+#featurePanel .gallery-grid>*:nth-child(3){animation-delay:.12s}
+#featurePanel .gallery-grid>*:nth-child(4){animation-delay:.18s}
+#featurePanel .gallery-grid>*:nth-child(5){animation-delay:.24s}
+#featurePanel .gallery-grid>*:nth-child(n+6){animation-delay:.3s}
+.photo-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.photo-card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 14px 30px #382a2018;border-color:#e0d0c6}
+.photo-card img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
+.photo-card:hover img{transform:scale(1.07);filter:saturate(1.08)}
+.feature-card{transition:transform .22s,box-shadow .22s,border-color .22s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #382a2014;border-color:#e3d4cb}
+.capsule{transition:transform .22s,box-shadow .22s}
+.capsule:hover{transform:translateY(-3px);box-shadow:0 12px 28px #382a2014}
+.capsule:after{transition:transform .4s}
+.capsule:hover:after{transform:rotate(-8deg) scale(1.08)}
+.jar .jh{animation:dyJhIn .45s ease both;animation-delay:calc(var(--i,0)*45ms)}
+.jar .note{animation:dyNoteIn .45s cubic-bezier(.2,.8,.2,1) both}
+.jar .jh.picked i{animation:beat .6s 2,dyGlow 1.2s ease}
+.envelope{animation:dyPaper .5s ease both}
+.envelope .env-seal{animation:dySealPulse 1.8s ease-in-out infinite}
+.envelope.open .env-paper{animation:dyPaper .55s .35s ease both;z-index:2}
+.dy-burst.reason span{font-size:20px}
+@media(prefers-reduced-motion:reduce){.dy-burst{display:none}.jar .jh,.jar .note,#featurePanel .feature-grid>*,#featurePanel .gallery-grid>*,#featurePanel .event-row,.letters.dy-in .letter,#reader.show .readerpaper,#reader.show .readerpaper:after,#reader.show .readtitle,#reader.show .readdate,#reader.show .readbody,#reader.show .readerfoot{animation:none!important}.envelope .env-seal{animation:none!important}}
 </style>
 </head>
 <body>
@@ -457,9 +469,11 @@ function render(){
  $('navAll').textContent=num(data.length);$('listTitle').textContent=filter==='favorite'?'نامه‌های محبوب':filter==='recent'?'تازه‌ترین نامه‌ها':'همه‌ی نامه‌ها';
  $('letters').innerHTML=list.length?list.map(x=>`<article class="letter"><div class="lettermeta"><span>${fmt(x.updated)}</span><span class="tag">${esc(x.category||'عاشقانه')}</span></div><button class="heart ${x.favorite?'on':''}" data-heart="${x.id}" title="علاقه‌مندی" style="position:absolute;left:18px;top:14px">${x.favorite?'♥':'♡'}</button><h4>${esc(x.title||'نامه‌ای بدون عنوان')}</h4><div class="excerpt">${esc(x.body)}</div><div class="letterfoot"><button class="openletter" data-open="${x.id}">خواندن نامه ←</button><small>${num(x.body.trim().split(/\s+/).filter(Boolean).length)} کلمه</small></div></article>`).join(''):`<div class="empty"><div class="emptyicon">♡</div><h4>${q?'چیزی پیدا نشد':'هنوز نامه‌ای اینجا نیست'}</h4><p>${q?'عبارت دیگری را امتحان کن.':'اولین نامه‌ات را بنویس؛ اینجا جای حرف‌های خاص توست.'}</p>${!q?'<button class="primary" id="emptyCreate">＋ نوشتن اولین نامه</button>':''}</div>`;
  const ec=$('emptyCreate');if(ec)ec.onclick=()=>openEditor();
+ if(!window.__dyLettersIn&&list.length){window.__dyLettersIn=1;let lb=$('letters');list.slice(0,8).forEach((_,i)=>{if(lb.children[i])lb.children[i].style.animationDelay=(i*60)+'ms'});lb.classList.add('dy-in')}
 }
 function openEditor(x){editing=x?.id??null;$('editorTitle').textContent=x?'ویرایش نامه':'نامه‌ای تازه بنویس';$('letterTitle').value=x?.title||'';$('letterBody').value=x?.body||'';$('category').value=x?.category||'عاشقانه';show('editor');setTimeout(()=>$('letterTitle').focus(),80)}
-function openReader(x){reading=x;$('readTitle').textContent=x.title||'نامه‌ای بدون عنوان';$('readBody').textContent=x.body;$('readDate').textContent=fmt(x.created)+' · '+num(x.body.trim().split(/\s+/).filter(Boolean).length)+' کلمه';$('readCategory').textContent=x.category||'عاشقانه';show('reader')}
+function burstHearts(x,y,n,cls){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;let layer=document.createElement('div');layer.className='dy-burst'+(cls?' '+cls:'');layer.setAttribute('aria-hidden','true');let syms=['♥','♡','✦','❀','✨','♥','♡'];let colors=['#c0566a','#e08a9a','#d9a441','#8e6bb0','#b57978','#e0667f'];for(let i=0;i<n;i++){let sp=document.createElement('span');sp.textContent=syms[i%syms.length];let ang=Math.random()*Math.PI*2,dist=55+Math.random()*125;sp.style.left=x+'px';sp.style.top=y+'px';sp.style.color=colors[i%colors.length];sp.style.fontSize=(12+Math.random()*16)+'px';sp.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');sp.style.setProperty('--dy',(Math.sin(ang)*dist-45)+'px');sp.style.setProperty('--rot',(Math.random()*150-75)+'deg');sp.style.animationDelay=(Math.random()*120)+'ms';layer.appendChild(sp)}document.body.appendChild(layer);setTimeout(()=>layer.remove(),1400)}
+function openReader(x){reading=x;$('readTitle').textContent=x.title||'نامه‌ای بدون عنوان';$('readBody').textContent=x.body;$('readDate').textContent=fmt(x.created)+' · '+num(x.body.trim().split(/\s+/).filter(Boolean).length)+' کلمه';$('readCategory').textContent=x.category||'عاشقانه';show('reader');let m=$('reader').querySelector('.modal');if(m){let r=m.getBoundingClientRect();requestAnimationFrame(()=>burstHearts(r.left+r.width/2,r.top+Math.min(r.height*.34,230),18))}}
 $('create').onclick=()=>openEditor();$('saveLetter').onclick=()=>{let body=$('letterBody').value.trim();if(!body){toast('اول چند کلمه از دلت بنویس.');$('letterBody').focus();return}let now=Date.now();if(editing!==null){let x=data.find(a=>a.id===editing);if(x)Object.assign(x,{title:$('letterTitle').value.trim(),body,category:$('category').value,updated:now})}else data.push({id:now+Math.random(),title:$('letterTitle').value.trim(),body,category:$('category').value,created:now,updated:now,favorite:false});persist();hide('editor');render();toast('نامه‌ات با موفقیت ذخیره شد ♡')};
 $('letters').addEventListener('click',e=>{let h=e.target.closest('[data-heart]');if(h){let x=data.find(a=>a.id==h.dataset.heart);x.favorite=!x.favorite;persist();render();return}let o=e.target.closest('[data-open]');if(o){let x=data.find(a=>a.id==o.dataset.open);if(x)openReader(x)}});
 $('editLetter').onclick=()=>{let x=reading;hide('reader');openEditor(x)};
@@ -491,7 +505,7 @@ function renderCapsules(){
  $('addCapsule').onclick=()=>{ $('capTitle').value='';$('capBody').value='';$('capDate').min=new Date().toISOString().slice(0,10);$('capDate').value='';show('capsuleModal')};
 }
 $('saveCapsule').onclick=()=>{let body=$('capBody').value.trim(),date=$('capDate').value;if(!body||!date){toast('متن نامه و تاریخ باز شدن را وارد کن.');return}if(new Date(date+'T23:59:59').getTime()<Date.now()){toast('تاریخ باید امروز یا آینده باشد.');return}capsules.push({id:Date.now()+Math.random(),title:$('capTitle').value.trim(),body,unlock:date,created:Date.now()});put(CAPS,capsules);hide('capsuleModal');renderCapsules();toast('نامه مهر و موم شد؛ تا روز خودش صبر می‌کند.')};
-$('featurePanel').addEventListener('click',e=>{let b=e.target.closest('[data-unseal]');if(b){let c=capsules.find(x=>x.id==b.dataset.unseal);if(!c)return;let env=document.createElement('div');env.className='envelope-stage';env.innerHTML=`<div class="readtag">A MESSAGE FROM YOUR PAST SELF</div><div class="envelope" id="animatedEnvelope"><div class="env-back"></div><div class="env-paper">برای تو، با عشق ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">♡</div></div><p style="font-size:13px;color:var(--muted)">برای باز کردن پاکت، روی آن بزن.</p>`;$('featurePanel').prepend(env);env.querySelector('.envelope').onclick=()=>{env.querySelector('.envelope').classList.add('open');setTimeout(()=>{let box=document.createElement('div');box.className='feature-card';box.innerHTML=`<h4>${esc(c.title||'نامه‌ای برای تو')}</h4><p style="white-space:pre-wrap;line-height:2.4">${esc(c.body)}</p>`;env.replaceWith(box);},1050)};window.scrollTo({top:0,behavior:'smooth'});return}let d=e.target.closest('[data-delcap]');if(d&&sure(d)){capsules=capsules.filter(x=>x.id!=d.dataset.delcap);put(CAPS,capsules);renderCapsules()}});
+$('featurePanel').addEventListener('click',e=>{let b=e.target.closest('[data-unseal]');if(b){let c=capsules.find(x=>x.id==b.dataset.unseal);if(!c)return;let env=document.createElement('div');env.className='envelope-stage';env.innerHTML=`<div class="readtag">A MESSAGE FROM YOUR PAST SELF</div><div class="envelope" id="animatedEnvelope"><div class="env-back"></div><div class="env-paper">برای تو، با عشق ♡</div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">♡</div></div><p style="font-size:13px;color:var(--muted)">برای باز کردن پاکت، روی آن بزن.</p>`;$('featurePanel').prepend(env);env.querySelector('.envelope').onclick=()=>{env.querySelector('.envelope').classList.add('open');let er=env.querySelector('.envelope').getBoundingClientRect();burstHearts(er.left+er.width/2,er.top+er.height/2,14);setTimeout(()=>{let box=document.createElement('div');box.className='feature-card';box.innerHTML=`<h4>${esc(c.title||'نامه‌ای برای تو')}</h4><p style="white-space:pre-wrap;line-height:2.4">${esc(c.body)}</p>`;env.replaceWith(box);},1050)};window.scrollTo({top:0,behavior:'smooth'});return}let d=e.target.closest('[data-delcap]');if(d&&sure(d)){capsules=capsules.filter(x=>x.id!=d.dataset.delcap);put(CAPS,capsules);renderCapsules()}});
 function renderEvents(){openFeatureNav('events');let sorted=events.slice().sort((a,b)=>a.date.localeCompare(b.date));let rows=sorted.map(x=>{let dt=new Date(x.date+'T00:00:00'),days=Math.ceil((dt-new Date(new Date().toDateString()))/86400000);return `<div class="event-row"><div class="event-date">${new Intl.DateTimeFormat('fa-IR',{day:'numeric'}).format(dt)}<small>${new Intl.DateTimeFormat('fa-IR',{month:'short',year:'numeric'}).format(dt)}</small></div><div class="event-info"><b>${esc(x.title)}</b><small>${esc(x.note||'')} · ${days>=0?' '+num(days)+' روز مانده':'گذشته'}</small></div><button class="iconbtn" data-delev="${x.id}" title="حذف">×</button></div>`}).join('');
  $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>تقویم مناسبت‌های ما</h3><small style="color:var(--muted);font-size:12px">روزهایی که ارزش به خاطر سپردن دارند</small></div><button class="primary" id="addEvent">＋ مناسبت جدید</button></div>${rows||'<div class="empty"><div class="emptyicon">▦</div><h4>هنوز مناسبتی ثبت نکرده‌ای</h4><p>سالگرد، تولد یا هر روز مهم دیگری را اضافه کن.</p></div>'}`;
  $('addEvent').onclick=()=>{ $('eventTitle').value='';$('eventDate').value='';$('eventNote').value='';initJalali();show('eventModal')};
@@ -509,12 +523,12 @@ $('capsuleNav').onclick=renderCapsules;$('eventsNav').onclick=renderEvents;$('ga
 
 // شیشه‌ی دلیل‌ها
 const WHY='dearyou_reasons_v1';let reasons=JSON.parse(localStorage.getItem(WHY)||'[]'),lastReason=null;
-function heartHTML(r){let h=Math.floor(r.id*1000)%2147483647||1;h=h*48271%2147483647;const colors=['#e63956','#ff5c8a','#e08a00','#8e5bd6','#2f7fd0','#23906c','#b23a5e','#f2603f'];const m=n=>Math.floor((h=h*48271%2147483647)/2147483647*n);return `<button type="button" class="jh" style="margin:${m(18)}px ${m(14)}px ${m(10)}px ${m(14)}px" data-why="${r.id}" aria-pressed="false"><i style="color:${colors[h%colors.length]}">♥</i><small>${new Intl.DateTimeFormat('fa-IR',{month:'numeric',day:'numeric'}).format(new Date(r.created||Math.floor(r.id)))}</small></button>`}
+function heartHTML(r,i){let h=Math.floor(r.id*1000)%2147483647||1;h=h*48271%2147483647;const colors=['#e63956','#ff5c8a','#e08a00','#8e5bd6','#2f7fd0','#23906c','#b23a5e','#f2603f'];const m=n=>Math.floor((h=h*48271%2147483647)/2147483647*n);return `<button type="button" class="jh" style="--i:${i||0};margin:${m(18)}px ${m(14)}px ${m(10)}px ${m(14)}px" data-why="${r.id}" aria-pressed="false"><i style="color:${colors[h%colors.length]}">♥</i><small>${new Intl.DateTimeFormat('fa-IR',{month:'numeric',day:'numeric'}).format(new Date(r.created||Math.floor(r.id)))}</small></button>`}
 function renderJar(){openFeatureNav('jar');lastReason=null;
- $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>شیشه‌ی دلیل‌ها</h3><small style="color:var(--muted);font-size:13px">دلیل‌هایت را داخل شیشه بینداز و برای بیرون کشیدن یکی، روی یک قلب بزن، یا برای انتخاب اتفاقی روی جای خالی شیشه.</small></div></div><div class="jar-wrap"><div class="jar"><div class="glass" id="drawReason">${reasons.map(heartHTML).join('')}</div></div><div id="reasonOut" aria-live="polite"></div><div class="jar-add"><input id="reasonText" name="reason" type="search" autocomplete="off" class="field" maxlength="200" placeholder="دوستت دارم چون..."><button class="primary" id="addReason">بینداز توی شیشه</button></div><small style="color:var(--muted)">${num(reasons.length)} دلیل در شیشه</small></div>`;
- $('addReason').onclick=()=>{let t=$('reasonText').value.trim();if(!t){toast('اول یک دلیل بنویس.');return}reasons.push({id:Date.now()+Math.random(),text:t,created:Date.now()});put(WHY,reasons);renderJar();toast('افتاد توی شیشه ♡')};
+ $('featurePanel').innerHTML=`<div class="feature-head"><div><h3>شیشه‌ی دلیل‌ها</h3><small style="color:var(--muted);font-size:13px">دلیل‌هایت را داخل شیشه بینداز و برای بیرون کشیدن یکی، روی یک قلب بزن، یا برای انتخاب اتفاقی روی جای خالی شیشه.</small></div></div><div class="jar-wrap"><div class="jar"><div class="glass" id="drawReason">${reasons.map((r,i)=>heartHTML(r,i)).join('')}</div></div><div id="reasonOut" aria-live="polite"></div><div class="jar-add"><input id="reasonText" name="reason" type="search" autocomplete="off" class="field" maxlength="200" placeholder="دوستت دارم چون..."><button class="primary" id="addReason">بینداز توی شیشه</button></div><small style="color:var(--muted)">${num(reasons.length)} دلیل در شیشه</small></div>`;
+ $('addReason').onclick=()=>{let t=$('reasonText').value.trim();if(!t){toast('اول یک دلیل بنویس.');return}reasons.push({id:Date.now()+Math.random(),text:t,created:Date.now()});put(WHY,reasons);renderJar();let g=$('drawReason');if(g){let gr=g.getBoundingClientRect();burstHearts(gr.left+gr.width/2,gr.top+gr.height/2,8,'reason')}toast('افتاد توی شیشه ♡')};
  $('reasonText').onkeydown=e=>{if(e.key==='Enter')$('addReason').click()};
- $('drawReason').onclick=e=>{if(!reasons.length){toast('شیشه خالی است؛ اولین دلیل را بنویس.');return}let pool=reasons.length>1?reasons.filter(r=>r.id!==lastReason):reasons,hit=e.target.closest('[data-why]'),r=hit?reasons.find(x=>x.id==hit.dataset.why):pool[Math.floor(Math.random()*pool.length)];lastReason=r.id;document.querySelectorAll('[data-why]').forEach(b=>{let on=b.dataset.why==r.id;b.classList.toggle('picked',on);b.setAttribute('aria-pressed',on)});let j=$('drawReason');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');$('reasonOut').innerHTML=`<div class="note">${esc(r.text)}<br><small style="display:block;color:var(--muted);font-size:13px">نوشته‌شده در ${new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeStyle:'short'}).format(new Date(r.created||Math.floor(r.id)))}</small><button class="openletter" id="delReason">حذف این دلیل</button></div>`;$('delReason').onclick=()=>{if(!sure($('delReason')))return;reasons=reasons.filter(x=>x.id!==r.id);put(WHY,reasons);renderJar()}};
+ $('drawReason').onclick=e=>{if(!reasons.length){toast('شیشه خالی است؛ اولین دلیل را بنویس.');return}let pool=reasons.length>1?reasons.filter(r=>r.id!==lastReason):reasons,hit=e.target.closest('[data-why]'),r=hit?reasons.find(x=>x.id==hit.dataset.why):pool[Math.floor(Math.random()*pool.length)];lastReason=r.id;document.querySelectorAll('[data-why]').forEach(b=>{let on=b.dataset.why==r.id;b.classList.toggle('picked',on);b.setAttribute('aria-pressed',on)});let hitEl=document.querySelector('[data-why="'+r.id+'"]');if(hitEl){let hr=hitEl.getBoundingClientRect();burstHearts(hr.left+hr.width/2,hr.top+hr.height/2,8,'reason')}let j=$('drawReason');j.classList.remove('shake');void j.offsetWidth;j.classList.add('shake');$('reasonOut').innerHTML=`<div class="note">${esc(r.text)}<br><small style="display:block;color:var(--muted);font-size:13px">نوشته‌شده در ${new Intl.DateTimeFormat('fa-IR',{dateStyle:'long',timeStyle:'short'}).format(new Date(r.created||Math.floor(r.id)))}</small><button class="openletter" id="delReason">حذف این دلیل</button></div>`;$('delReason').onclick=()=>{if(!sure($('delReason')))return;reasons=reasons.filter(x=>x.id!==r.id);put(WHY,reasons);renderJar()}};
 }
 $('jarNav').onclick=renderJar;
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(activeFeature){backToLetters();b.classList.add('active')}}));
