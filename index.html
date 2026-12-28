@@ -340,18 +340,25 @@ body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186
 
 </style>
 <style>
-/* افکت‌های باز شدن نامه و بخش‌ها */
+/* ===== Dear You · افکت‌های نامه و بخش‌ها ===== */
 @keyframes dyPaper{0%{opacity:0;transform:translateY(26px) rotateX(-16deg) scale(.94)}55%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes dyInk{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
 @keyframes dyCardIn{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:none}}
 @keyframes dyRowIn{0%{opacity:0;transform:translateX(18px)}100%{opacity:1;transform:none}}
 @keyframes dyPhotoIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
 @keyframes dyJhIn{0%{opacity:0;filter:blur(4px);scale:.6}100%{opacity:1;filter:none;scale:1}}
-@keyframes dyNoteIn{0%{opacity:0;transform:translateY(18px) rotate(-4deg) scale(.9)}60%{opacity:1;transform:rotate(-1deg) scale(1.03)}100%{opacity:1;transform:rotate(-1deg)}}
 @keyframes dyBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
-@keyframes dyGlow{0%,100%{box-shadow:0 0 0 0 #b5797800}45%{box-shadow:0 0 0 7px #b5797826}}
 @keyframes dySealPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #a77d7655}50%{transform:scale(1.08);box-shadow:0 0 0 10px #a77d7600}}
 @keyframes dyGlint{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes dyJarShake{0%,100%{transform:none}18%{transform:rotate(-3deg) scale(1.025)}42%{transform:rotate(3deg) scale(1.025)}66%{transform:rotate(-1.5deg) scale(1.01)}}
+@keyframes dyJarBreath{0%,100%{box-shadow:0 8px 24px #a3415c10,inset 0 0 0 #fff0}50%{box-shadow:0 14px 38px #a3415c2e,inset 0 0 26px #fff9}}
+@keyframes dyPick{0%{transform:scale(.9);box-shadow:0 0 0 0 #a3415c80}40%{transform:scale(1.2);box-shadow:0 0 0 10px #a3415c3d}100%{transform:scale(1.1);box-shadow:0 0 0 17px #a3415c00}}
+@keyframes dyFloatUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% - 135px)) scale(1.6) rotate(-14deg)}}
+@keyframes dyNotePop{0%{opacity:0;transform:translateY(26px) rotate(-5deg) scale(.86)}55%{opacity:1;transform:translateY(-4px) rotate(1.5deg) scale(1.04)}100%{opacity:1;transform:rotate(-1deg) scale(1)}}
+@keyframes dyBob{50%{translate:0 -4px}}
+@keyframes dyTwinkle{0%,100%{opacity:.2;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(22deg)}}
+
+/* نامه‌ها و بخش‌ها */
 .letters.dy-in .letter{animation:dyCardIn .55s cubic-bezier(.2,.8,.2,1) both}
 .openletter{transition:letter-spacing .2s,color .2s}
 .letter:hover .openletter{letter-spacing:.2px;color:#7c4d55}
@@ -364,6 +371,8 @@ body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186
 #reader.show .readerfoot{animation:dyInk .6s .55s ease both}
 .dy-burst{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .dy-burst span{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:dyBurst 1.05s cubic-bezier(.15,.7,.3,1) forwards;text-shadow:0 2px 8px #0000001f;will-change:transform,opacity}
+.dy-burst.reason span{font-size:22px;filter:drop-shadow(0 3px 7px #a3415c40)}
+.dy-float{position:fixed;z-index:61;pointer-events:none;color:#c0566a;font-size:26px;line-height:1;transform:translate(-50%,-50%);animation:dyFloatUp 1.25s cubic-bezier(.15,.7,.3,1) forwards;text-shadow:0 3px 8px #a3415c33;will-change:transform,opacity}
 #featurePanel .feature-head{animation:dyCardIn .4s ease both}
 #featurePanel .feature-grid>*{animation:dyCardIn .5s cubic-bezier(.2,.8,.2,1) both}
 #featurePanel .feature-grid>*:nth-child(2){animation-delay:.07s}
@@ -398,44 +407,21 @@ body::before{height:4px;background:linear-gradient(90deg,#b8788d,#ead1d8,#9a7186
 .capsule:hover{transform:translateY(-3px);box-shadow:0 12px 28px #382a2014}
 .capsule:after{transition:transform .4s}
 .capsule:hover:after{transform:rotate(-8deg) scale(1.08)}
-.jar .jh{animation:dyJhIn .45s ease both;animation-delay:calc(var(--i,0)*45ms)}
-.jar .note{animation:dyNoteIn .45s cubic-bezier(.2,.8,.2,1) both}
-.jar .jh.picked i{animation:beat .6s 2,dyGlow 1.2s ease}
 .envelope{animation:dyPaper .5s ease both}
 .envelope .env-seal{animation:dySealPulse 1.8s ease-in-out infinite}
 .envelope.open .env-paper{animation:dyPaper .55s .35s ease both;z-index:2}
-.dy-burst.reason span{font-size:20px}
-@media(prefers-reduced-motion:reduce){.dy-burst{display:none}.jar .jh,.jar .note,#featurePanel .feature-grid>*,#featurePanel .gallery-grid>*,#featurePanel .event-row,.letters.dy-in .letter,#reader.show .readerpaper,#reader.show .readerpaper:after,#reader.show .readtitle,#reader.show .readdate,#reader.show .readbody,#reader.show .readerfoot{animation:none!important}.envelope .env-seal{animation:none!important}}
-</style>
-<style>
-/* افکت قوی‌تر شیشه‌ی دلیل‌ها */
-@keyframes dyJarShake{0%,100%{transform:none}18%{transform:rotate(-3deg) scale(1.025)}42%{transform:rotate(3deg) scale(1.025)}66%{transform:rotate(-1.5deg) scale(1.01)}}
-@keyframes dyPick{0%{transform:scale(.9);box-shadow:0 0 0 0 #a3415c80}40%{transform:scale(1.2);box-shadow:0 0 0 10px #a3415c3d}100%{transform:scale(1.1);box-shadow:0 0 0 17px #a3415c00}}
-@keyframes dyFloatUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% - 135px)) scale(1.6) rotate(-14deg)}}
-@keyframes dyNotePop{0%{opacity:0;transform:translateY(26px) rotate(-5deg) scale(.86)}55%{opacity:1;transform:translateY(-4px) rotate(1.5deg) scale(1.04)}100%{opacity:1;transform:rotate(-1deg) scale(1)}}
-.jar .glass.shake{animation:dyJarShake .6s ease!important}
-.jar .jh{transition:background .2s,border-color .2s,transform .18s}
+
+/* شیشه‌ی دلیل‌ها */
+.jar .glass{position:relative;animation:dyJarBreath 2.6s ease-in-out infinite}
+.jar .glass::after{content:"✦";position:absolute;top:28px;left:20%;color:#dba7b8;font-size:15px;line-height:1;pointer-events:none;animation:dyTwinkle 2.2s ease-in-out infinite;z-index:1}
+.jar .glass.shake{animation:dyJarShake .6s ease,dyJarBreath 2.6s ease-in-out infinite!important}
+.jar .jh{transition:background .2s,border-color .2s,transform .18s;animation:dyJhIn .45s ease both,dyBob 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*.23s + .45s)}
 .jar .jh:hover{transform:scale(1.14)}
 .jar .jh.picked{position:relative;z-index:2;background:#fff;border-color:#a3415c;animation:dyPick .85s cubic-bezier(.2,.8,.2,1) both!important}
 .jar .jh.picked i{animation:beat .6s 2!important}
-.jar .note{animation:dyNotePop .55s cubic-bezier(.2,.8,.2,1) both!important}
-.dy-burst.reason span{font-size:22px;filter:drop-shadow(0 3px 7px #a3415c40)}
-.dy-float{position:fixed;z-index:61;pointer-events:none;color:#c0566a;font-size:26px;line-height:1;transform:translate(-50%,-50%);animation:dyFloatUp 1.25s cubic-bezier(.15,.7,.3,1) forwards;text-shadow:0 3px 8px #a3415c33;will-change:transform,opacity}
-@media(prefers-reduced-motion:reduce){.jar .jh.picked,.jar .note,.jar .glass.shake,.dy-float{animation:none!important}.dy-float{display:none}}
-</style>
-<style>
-/* جلوه‌های همیشگی شیشه‌ی دلیل‌ها */
-@keyframes dyJarBreath{0%,100%{box-shadow:0 8px 24px #a3415c10,inset 0 0 0 #ffffff00}50%{box-shadow:0 14px 38px #a3415c2e,inset 0 0 26px #ffffff99}}
-@keyframes dyBob{50%{translate:0 -4px}}
-@keyframes dyTwinkle{0%,100%{opacity:.2;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(22deg)}}
-.jar .glass{animation:dyJarBreath 2.6s ease-in-out infinite;position:relative}
-.jar .glass.shake{animation:dyJarShake .6s ease,dyJarBreath 2.6s ease-in-out infinite!important}
-.jar .jh{animation:dyJhIn .45s ease both,dyBob 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*45ms),calc(var(--i,0)*.23s + .45s)}
-.jar .glass::after{content:"✦";position:absolute;top:28px;left:20%;color:#dba7b8;font-size:15px;line-height:1;pointer-events:none;animation:dyTwinkle 2.2s ease-in-out infinite;z-index:1}
-.jar .jh.picked{animation:dyPick .85s cubic-bezier(.2,.8,.2,1) both!important}
-.jar:has(.jh.picked) .glass{animation:dyJarShake .6s ease,dyJarBreath 2.6s ease-in-out infinite!important}
-.jar .note{position:relative;border:1px solid #f0dcae;box-shadow:0 12px 30px #3a1f2a22}
-@media(prefers-reduced-motion:reduce){.jar .glass,.jar .glass.shake,.jar .glass::after,.jar .jh,.jar:has(.jh.picked) .glass{animation:none!important}}
+.jar .note{position:relative;border:1px solid #f0dcae;box-shadow:0 12px 30px #3a1f2a22;animation:dyNotePop .55s cubic-bezier(.2,.8,.2,1) both!important}
+
+@media(prefers-reduced-motion:reduce){.dy-burst,.dy-float{display:none}}
 </style>
 </head>
 <body>
